@@ -1,7 +1,6 @@
 import React from "react";
 
-export default class TextBox extends React.Component
-{
+export default class TextBox extends React.Component {
   constructor(props) {
     super(props);
     this.handleChange = this.handleChange.bind(this);
@@ -11,13 +10,15 @@ export default class TextBox extends React.Component
     this.props.onTextChange(event.target.value);
   }
 
-  render()
-  {
+  render() {
     const inValue = this.props.inValue;
-    return (      
-      <textarea name="text" className="text-box"
-        value={inValue} onChange={this.handleChange}>
-      </textarea>
+    return (
+      <textarea
+        name="text"
+        className="text-box"
+        value={inValue}
+        onChange={this.handleChange}
+      ></textarea>
     );
   }
 }
