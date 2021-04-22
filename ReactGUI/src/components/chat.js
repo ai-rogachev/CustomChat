@@ -1,14 +1,16 @@
 import React from "react";
 
 export class ChatMessage {
-    id
-    sender
-    data
+    static #lastId = 0; // private field
+    
+    id;
+    sender;
+    data;
     
     constructor(uid, text) {
         this.sender = new ChatUser(uid);
         this.data = new ChatData(text);
-        this.id = '1';
+        this.id = ++ChatMessage.#lastId;
     }
 }
 

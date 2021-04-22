@@ -1,7 +1,6 @@
-export default function Button(props)
-{
+export default function Button(props) {
   return (
-    <button className="button" onClick ={props.onClick}>
+    <button className="button" onClick={props.onClick}>
       {props.value}
     </button>
   );
