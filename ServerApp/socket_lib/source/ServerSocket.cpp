@@ -1,0 +1,311 @@
+//------------------------------------------------------------------------------
+//
+// WebSocket server, asynchronous
+//
+//------------------------------------------------------------------------------
+
+#include <boost/beast/core.hpp>
+#include <boost/beast/websocket.hpp>
+#include <boost/asio/dispatch.hpp>
+#include <boost/asio/strand.hpp>
+#include "ServerSocket.h"
+#include <iostream>
+
+namespace Sockets
+{
+	namespace beast = boost::beast;         // from <boost/beast.hpp>
+	namespace http = beast::http;           // from <boost/beast/http.hpp>
+	namespace websocket = beast::websocket; // from <boost/beast/websocket.hpp>
+	namespace net = boost::asio;            // from <boost/asio.hpp>
+	using tcp = boost::asio::ip::tcp;       // from <boost/asio/ip/tcp.hpp>
+
+	//---------------------------------------------------
+	// Report a failure
+	void fail(beast::error_code ec, char const* what)
+	{
+		std::cerr << what << ": " << ec.message() << "\n";
+	}
+
+	struct ServerClientImpl : public ServerSocket::Client, 
+			public std::enable_shared_from_this<ServerClientImpl>
+	{
+		Sockets::ServerSocket::OnReceived m_onReceived;
+		Sockets::ServerSocket::OnClosed m_onClose;
+
+		websocket::stream<beast::tcp_stream> m_ws;
+		beast::flat_buffer m_buffer;
+		boost::asio::const_buffer m_sendBuffer;
+
+		std::string m_sendString;
+
+	public:
+		explicit ServerClientImpl(tcp::socket&& socket)
+			: m_ws(std::move(socket))
+		{
+		}
+		
+		// Inherited via Client
+		virtual void Close() override
+		{
+			m_onClose();
+		}
+
+		virtual void Start(
+			Sockets::ServerSocket::OnReceived onReceived,
+			Sockets::ServerSocket::OnClosed onClose) override
+		{
+			m_onReceived = onReceived;
+			m_onClose = onClose;
+
+			net::dispatch(
+				m_ws.get_executor(),
+				beast::bind_front_handler(
+					&ServerClientImpl::OnStart,
+					shared_from_this()
+				)
+			);
+		}
+
+		virtual void SendMessageA(const std::string& message)
+		{
+			if (!m_ws.is_open())
+			{
+				m_onClose();
+				return;
+			}
+				
+			m_buffer.clear();
+
+			m_sendString.clear();
+			m_sendString = message;
+
+			m_sendBuffer = net::buffer(m_sendString);
+
+			m_ws.text(m_ws.got_text());
+			m_ws.async_write(
+				m_sendBuffer,
+				beast::bind_front_handler(
+					&ServerClientImpl::OnWrite,
+					shared_from_this()
+				)
+			);
+		}
+
+	private:
+		void OnStart()
+		{
+			m_ws.set_option(
+				websocket::stream_base::timeout::suggested(
+					beast::role_type::server
+				)
+			);
+
+			m_ws.set_option(
+				websocket::stream_base::decorator(
+					[](websocket::response_type& res)
+					{
+						res.set(http::field::server,
+							std::string(BOOST_BEAST_VERSION_STRING) +
+							" websocket-server-async"
+						);
+					}
+				)
+			);
+
+			// Accept the websocket handshake
+			m_ws.async_accept(
+				beast::bind_front_handler(
+					&ServerClientImpl::OnAccept,
+					shared_from_this()
+				)
+			);
+		}
+
+		void OnAccept(beast::error_code ec)
+		{
+			if (ec)
+				return fail(ec, "accept client");
+
+			DoRead();
+		}
+
+		void DoRead()
+		{
+			m_ws.async_read(
+				m_buffer,
+				beast::bind_front_handler(
+					&ServerClientImpl::OnRead,
+					shared_from_this()
+				)
+			);
+		}
+
+		void OnRead(
+			beast::error_code ec,
+			std::size_t bytes_transferred)
+		{
+			boost::ignore_unused(bytes_transferred);
+
+			if (ec == websocket::error::closed)
+			{
+				Close();
+				return;
+			}
+
+			if (ec)
+				fail(ec, "read");
+
+			// Call OnReceived from client side
+			m_onReceived(beast::buffers_to_string(m_buffer.data()));
+		}
+
+		void OnWrite(
+			beast::error_code ec,
+			std::size_t bytes_transferred)
+		{
+			boost::ignore_unused(bytes_transferred);
+
+			if (ec)
+				return fail(ec, "write");
+
+			m_buffer.consume(m_buffer.size());
+
+			DoRead();
+		}
+	};
+
+	//---------------------------------------------------
+	class Listener : public std::enable_shared_from_this<Listener>
+	{
+		Sockets::ServerSocket::OnAcceptClient m_onAcceptClient;
+
+		net::io_context& m_ioc;
+		tcp::acceptor m_acceptor;
+
+	public:
+		Listener(
+			net::io_context& ioc,
+			tcp::endpoint endpoint,
+			Sockets::ServerSocket::OnAcceptClient onAccept
+		) : m_ioc(ioc)
+			, m_acceptor(ioc)
+			, m_onAcceptClient(onAccept)
+		{
+			beast::error_code erCode;
+			m_acceptor.open(endpoint.protocol(), erCode);
+			if (erCode)
+			{
+				fail(erCode, "open");
+				return;
+			}
+
+			m_acceptor.set_option(
+				net::socket_base::reuse_address(true), erCode
+			);
+			if (erCode)
+			{
+				fail(erCode, "set_option");
+				return;
+			}
+
+			m_acceptor.bind(endpoint, erCode);
+			if (erCode)
+			{
+				fail(erCode, "bind");
+				return;
+			}
+
+			m_acceptor.listen(
+				net::socket_base::max_listen_connections, erCode
+			);
+			if (erCode)
+			{
+				fail(erCode, "listen");
+				return;
+			}
+		}
+
+		// Начать принамать входящие соединения
+		void Run()
+		{
+			DoAccept();
+		}
+
+	private:
+		void DoAccept()
+		{
+			m_acceptor.async_accept(
+				net::make_strand(m_ioc),
+				beast::bind_front_handler(
+					&Listener::on_accept,
+					shared_from_this()
+				)
+			);
+		}
+
+		void on_accept(
+			beast::error_code ec
+			, tcp::socket socket)
+		{
+			if (ec)
+			{
+				fail(ec, "accept");
+			}
+			else
+			{
+				auto client = std::make_shared<ServerClientImpl>(std::move(socket));
+				m_onAcceptClient(client);
+			}
+			DoAccept();
+		}
+	};
+	
+	//---------------------------------------------------
+
+	struct ServerSocket::Impl
+	{
+		std::shared_ptr<Listener> m_listener;
+		uint16_t m_port;
+		// The io_context is required for all I/O
+		std::shared_ptr<net::io_context> m_ioc;
+	};
+
+
+	ServerSocket::ServerSocket() : m_impl(new Impl())
+	{
+	}
+
+	bool ServerSocket::Bing(uint16_t port)
+	{
+		m_impl->m_port = port;
+		return true;
+	}
+
+	bool ServerSocket::Listen(OnAcceptClient onAcceptClient)
+	{
+		auto const address = net::ip::make_address("127.0.0.1");
+		auto const threads = 3; //std::max<int>(1, std::atoi(argv[3]));
+
+		m_impl->m_ioc = std::make_shared<net::io_context>(threads);
+		// Create and launch a listening port
+		m_impl->m_listener = std::make_shared<Listener>(
+			*m_impl->m_ioc,
+			tcp::endpoint{ address, m_impl->m_port },
+			onAcceptClient);
+
+		m_impl->m_listener->Run();
+
+		// Run the I/O service on the requested number of threads
+		std::vector<std::thread> v;
+		v.reserve(threads - 1);
+		for (auto i = threads - 1; i > 0; --i)
+			v.emplace_back(
+				[&] {
+					m_impl->m_ioc->run();
+				}
+		);
+		m_impl->m_ioc->run();
+
+		return true;
+	}
+}

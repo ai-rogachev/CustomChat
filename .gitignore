@@ -31,6 +31,9 @@
 *.out
 *.app
 
-
+# client - local folder
 ReactGUI/node_modules/
 ReactGUI/.eslintcache
+
+# server - local folder
+ServerApp/out
