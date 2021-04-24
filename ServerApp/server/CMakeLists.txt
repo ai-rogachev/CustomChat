@@ -5,6 +5,7 @@ project(${This} VERSION 1.0.0)
 
 set(INCLUDE_DIR ${PROJECT_SOURCE_DIR}/include)
 set(SRC_DIR ${PROJECT_SOURCE_DIR}/source)
+set(EXTERN_INCLUDE_DIR ${PROJECT_SOURCE_DIR}/../extern)
 
 file(GLOB SERVER_SOURCECS
     ${INCLUDE_DIR}/*.h
@@ -13,7 +14,10 @@ file(GLOB SERVER_SOURCECS
 	
 # создать выходной файл EXE
 add_executable(${This} ${SERVER_SOURCECS})
-set_target_properties(${This} PROPERTIES FOLDER Applications)
+set_target_properties(${This} 
+    PROPERTIES FOLDER Applications
+    INCLUDE_DIRECTORIES "${EXTERN_INCLUDE_DIR}/rapidjson/include;"
+    )
 target_link_libraries(${This} PUBLIC socket_lib)
 
 if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
