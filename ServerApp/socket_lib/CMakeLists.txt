@@ -1,12 +1,10 @@
 set(This socket_lib)
 
-SET(Boost_USE_STATIC_LIBS OFF)
-SET(Boost_USE_MULTITHREAD ON)
-
 # Either specify BOOST_ROOT or BOOST_INCLUDEDIR and BOOST_LIBRARYDIR.
 # I am using "MinGW Distro" in this example, but also a relative path, e. g.
 # "vendor/boost" can be specified.
 set (BOOST_ROOT "e:/030 Libs c++/boost_1_75_0/")
+set (BOOST_LIBDIR "E:/030 Libs c++/boost_1_75_0/stage/lib")
 
 #set (BOOST_INCLUDEDIR "C:/MinGW/include")
 #set (BOOST_LIBRARYDIR "C:/MinGW/lib")
@@ -19,7 +17,7 @@ set (BOOST_ALL_DYN_LINK OFF)
 # Load settings for the external project "Boost".
 # The components "system" and "filesystem" from "Boost" version 1.55.0 or
 # greater are required.
-find_package (Boost 1.75.0 REQUIRED COMPONENTS date_time)
+find_package (Boost 1.75.0 REQUIRED COMPONENTS system thread)
 if (Boost_FOUND)
   # From the offical documentation:
   # Add include directories to the build. [...] If the SYSTEM option is given,
@@ -37,7 +35,11 @@ if (Boost_FOUND)
   #link_directories (${Boost_LIBRARY_DIRS})
 endif ()
 
-SET(USED_LIBS ${Boost_SYSTEM_LIBRARY} ${Boost_REGEX_LIBRARY})
+SET(USED_LIBS 
+        ${Boost_SYSTEM_LIBRARY} 
+        ${Boost_REGEX_LIBRARY}
+         ${Boost_LIBRARIES}
+    )
 
 set(Sources
     include/ServerSocket.h
@@ -50,6 +52,10 @@ else()
     list(APPEND Sources
     )
 endif()
+
+add_definitions(-DBOOST_ALL_NO_LIB)
+
+add_compile_definitions(_WIN32_WINNT=0x0601)
 
 add_library(${This} ${Sources})
 set_target_properties(${This} PROPERTIES FOLDER Libraries)

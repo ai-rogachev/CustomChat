@@ -1,12 +1,17 @@
 import React from "react";
 
 export class ChatMessage {
+  static lastId = 0;
   sender;
   data;
+  received;
+  id;
 
   constructor(uid, text) {
     this.sender = new ChatUser(uid);
     this.data = new ChatData(text);
+    this.received = false;
+    this.id = ++ChatMessage.lastId;
   }
 }
 
@@ -47,23 +52,25 @@ export class ChatView extends React.Component {
       <div className="chatWindow">
         <ul className="chat" id="chatList">
           {" "}
-          {this.state.user.groupMessage.map((data) =>
-            this.state.user.uid === data.sender.uid ? (
-              <li className="self">
-                <div className="msg">
-                  <p>{data.sender.uid}</p>
-                  <div className="message">{data.data.text}</div>
-                </div>
-              </li>
-            ) : (
-              <li className="other">
-                <div className="msg">
-                  <p>{data.sender.uid}</p>
-                  <div className="message">{data.data.text}</div>
-                </div>
-              </li>
-            )
-          )}
+          {this.state.user.groupMessage.map((data) => (
+            <div key={data.id}>
+              {data.received === false ? (
+                <li className="self">
+                  <div className="msg">
+                    <p>{data.sender.uid}</p>
+                    <div className="message">{data.data.text}</div>
+                  </div>
+                </li>
+              ) : (
+                <li className="other">
+                  <div className="msg">
+                    <p>{data.sender.uid}</p>
+                    <div className="message">{data.data.text}</div>
+                  </div>
+                </li>
+              )}
+            </div>
+          ))}
         </ul>
       </div>
     );

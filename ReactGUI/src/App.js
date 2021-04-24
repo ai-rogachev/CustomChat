@@ -28,49 +28,70 @@ class PublicChat extends React.Component {
       newMsg: new ChatMessage("me", "test message"),
     };
 
-    // // Установка соединения через websocket
-    // this.socket = new WebSocket("ws://localhost:8765");
+    // Установка соединения через websocket
+    this.socket = new WebSocket("ws://localhost:8765");
 
-    // this.socket.onopen = function(e) {
-    //   alert("[open] Соединение установлено");
-    // };
+    this.socket.onopen = function(e) {
+      console.log("[open] Соединение установлено");
+    };
 
-    // this.socket.onmessage = function(event) {
-    //   alert(`[message] Данные получены с сервера: ${event.data}`);
-    // };
+    this.socket.onmessage = event => {
+      console.log(`[message] Данные получены с сервера: ${event.data}`);
 
-    // this.socket.onclose = function(event) {
-    //   if (event.wasClean) {
-    //     alert(`[close] Соединение закрыто чисто, код=${event.code} причина=${event.reason}`);
-    //   } else {
-    //     // например, сервер убил процесс или сеть недоступна
-    //     // обычно в этом случае event.code 1006
-    //     alert('[close] Соединение прервано');
-    //   }
-    // };
+      // получить объект из json строки
+      let chatMsg = GetObjFromJson(event.data);
+      chatMsg.received = true;
+  
+      // добавить в общий список
+      let list = this.state.allMessages;
+      list.push(chatMsg);
+  
+      this.setState({
+        allMessages: list,
+      });
+      }
 
-    // this.socket.onerror = function(error) {
-    //   alert(`[error] ${error.message}`);
-    // };
+    this.socket.onclose = function(event) {
+      if (event.wasClean) {
+        console.log(`[close] Соединение закрыто чисто, код=${event.code} причина=${event.reason}`);
+      } else {
+        // например, сервер убил процесс или сеть недоступна
+        // обычно в этом случае event.code 1006
+        console.log('[close] Соединение прервано');
+      }
+    };
+
+    this.socket.onerror = function(error) {
+      console.log(`[error] ${error.message}`);
+    };
   }
 
   handleSendText() {
     // сформировать json строку из объекта
-    //const jsonMsg = GetJsonFromObj(this.state.newMsg);
-    //console.log(jsonMsg);
-
-    // получить объект из json строки
-    //let chatMsg = GetObjFromJson(jsonMsg);
-    //console.log(chatMsg);
-
-    //alert("alert from PublicChat - " + this.state.inputMessage);
+    const jsonMsg = GetJsonFromObj(this.state.newMsg);
 
     // Попробовать отправить
-    //this.socket.send(this.state.inputMessage);
+    this.socket.send(jsonMsg);
 
     // Показать в общем окне
     let list = this.state.allMessages;
     list.push(this.state.newMsg);
+
+    this.setState({
+      allMessages: list,
+    });
+  }
+
+  handleReceiveText(event) {
+    console.log(`[message] Данные получены с сервера: ${event.data}`);
+
+    // получить объект из json строки
+    let chatMsg = GetObjFromJson(event.data);
+    chatMsg.received = true;
+
+    // добавить в общий список
+    let list = this.state.allMessages;
+    list.push(chatMsg);
 
     this.setState({
       allMessages: list,
