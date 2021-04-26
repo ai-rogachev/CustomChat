@@ -2,6 +2,7 @@ import React from "react";
 
 export class ChatMessage {
   static lastId = 0;
+
   sender;
   data;
   received;

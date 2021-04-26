@@ -53,4 +53,4 @@ namespace PublicChat
 	{
 		m_rooms[roomName]->Leave(client);
 	}
-}
+}  

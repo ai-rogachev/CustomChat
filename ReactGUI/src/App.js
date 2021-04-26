@@ -41,7 +41,8 @@ class PublicChat extends React.Component {
       // получить объект из json строки
       let chatMsg = GetObjFromJson(event.data);
       chatMsg.received = true;
-  
+      chatMsg.id = ++ChatMessage.lastId;
+
       // добавить в общий список
       let list = this.state.allMessages;
       list.push(chatMsg);
@@ -49,7 +50,7 @@ class PublicChat extends React.Component {
       this.setState({
         allMessages: list,
       });
-      }
+    };
 
     this.socket.onclose = function(event) {
       if (event.wasClean) {
@@ -70,6 +71,8 @@ class PublicChat extends React.Component {
     // сформировать json строку из объекта
     const jsonMsg = GetJsonFromObj(this.state.newMsg);
 
+    console.log(jsonMsg);
+
     // Попробовать отправить
     this.socket.send(jsonMsg);
 
@@ -88,6 +91,9 @@ class PublicChat extends React.Component {
     // получить объект из json строки
     let chatMsg = GetObjFromJson(event.data);
     chatMsg.received = true;
+    chatMsg.id = ++ChatMessage.lastId;
+
+    console.log("Измененные данные " + GetObjFromJson(chatMsg));
 
     // добавить в общий список
     let list = this.state.allMessages;

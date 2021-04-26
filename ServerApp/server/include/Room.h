@@ -1,6 +1,7 @@
 #pragma once
 
 #include <list>
+#include <mutex>
 
 #include "Client.h"
 
@@ -8,6 +9,8 @@ namespace PublicChat
 {
 	class Room
 	{
+		using client_type = std::shared_ptr<Client>;
+
 	public:
 		Room(const std::string& id);
 
@@ -25,5 +28,7 @@ namespace PublicChat
 	private:
 		std::list<std::shared_ptr<Client>> m_clients;
 		std::string m_id;
+
+		std::mutex m_mutex;
 	};
 }

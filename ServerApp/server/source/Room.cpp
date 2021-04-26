@@ -8,23 +8,26 @@ namespace PublicChat
 
 	void Room::Join(std::shared_ptr<Client> client)
 	{
+		std::lock_guard<std::mutex> lock(m_mutex);
 		m_clients.push_back(client);
 	}
 
 	void Room::Leave(std::shared_ptr<Client> client)
 	{
+		std::lock_guard<std::mutex> lock(m_mutex);
 		if (m_clients.empty())
 			return;
-
-		for (auto it = m_clients.begin(); it != m_clients.end(); it++)
-		{
-			if (it->get() == client.get())
-				m_clients.erase(it);
-		}
+		
+		m_clients.remove_if(
+			[&client](const client_type& item) { 
+				return client.get() == item.get(); 
+			}
+		);
 	}
 
 	void Room::Deliver(std::shared_ptr<std::string> msg)
 	{
+		std::lock_guard<std::mutex> lock(m_mutex);
 		for (auto client : m_clients)
 		{
 			client->Send(*msg);
