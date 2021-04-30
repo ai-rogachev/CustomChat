@@ -3,6 +3,7 @@ export default class ChatEngine {
     static #onMsg = [];
     static #onError = [];
     static #self;
+    static socket;
 
     constructor() {
         // Установка соединения через websocket
@@ -35,7 +36,7 @@ export default class ChatEngine {
 
     // отправить сообщение на сервер
     static Send(msg) {
-        this.socket.send(msg);
+        ChatEngine.#self.socket.send(msg);
     }
 
     // добавить подпищика на получение сообщений

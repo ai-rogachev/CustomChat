@@ -6,9 +6,9 @@ import Button from "./button.js";
 import arrow1 from "./img/arrow1.png"
 import arrow2 from "./img/arrow2.png"
 
-function GetObjFromJson(jsonString) {
-  return JSON.parse(jsonString);
-}
+// function GetObjFromJson(jsonString) {
+//   return JSON.parse(jsonString);
+// }
 
 function GetJsonFromObj(obj) {
   return JSON.stringify(obj);
@@ -16,8 +16,8 @@ function GetJsonFromObj(obj) {
 class CmdLogin {
   login;
 
-  constructor(login) {
-    this.login = login;
+  constructor(log) {
+    this.login = log;
   }
 }
 
@@ -38,9 +38,10 @@ class Login extends React.Component {
 
   // отправить запрос на авторизацию
   handleLogin () {
-    console.log("login");
-    let cmd = new CmdLogin(this.username);
+    let cmd = new CmdLogin(this.state.username);
     let json = GetJsonFromObj(cmd);
+
+    console.log(json);
 
     ChatEngine.Send(json);
   }
@@ -49,13 +50,11 @@ class Login extends React.Component {
   handleOnReceive (response) {
     console.log("on receive -" + response);
 
-    let cmd = GetObjFromJson(response);
+    //let cmd = GetObjFromJson(response);
   }
 
   // ввод логина
   handleInputChange(event) {
-    console.log(event.target.value);
-
     this.setState({
       username: event.target.value
     });
@@ -76,16 +75,16 @@ class Login extends React.Component {
     // Отображение первой страницы
     return (
       <div className="App">
-	    		<div class="col-lg-12">
+	    		<div className="col-lg-12">
 					  <h1>Welcome To MyMessenger</h1>
 					  <h3>Another one handmade application</h3>
             <h3>Just send message...</h3>
             <h3>Just for fun :))</h3>
 	    		</div>
-          <div class="col-lg-2">
+          <div className="col-lg-2">
 	    			<h5>Like a hobby</h5>
 	    			<p>Simple client and simple server as result of learning socket programming.</p>
-	    			<img class="hidden-xs hidden-sm hidden-md" src={arrow1} alt="description"/>
+	    			<img className="hidden-xs hidden-sm hidden-md" src={arrow1} alt="description"/>
 	    		</div>       
           <div className="Login">
             <p>
@@ -96,8 +95,8 @@ class Login extends React.Component {
             <input onChange = {(event) => this.handleInputChange(event)} type="text" />
             <Button value="Login" onClick={() => this.handleLogin()} />
           </div>
-          <div class="col-lg-2">
-	    			<img class="hidden-xs hidden-sm hidden-md" src={arrow2} alt="description"/>
+          <div className="col-lg-2">
+	    			<img className="hidden-xs hidden-sm hidden-md" src={arrow2} alt="description"/>
 	    			<h5>Simple Design</h5>
 	    			<p>Minimalistic style of the application with minimal features.</p>
 	    		</div>
