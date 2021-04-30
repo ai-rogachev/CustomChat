@@ -1,19 +1,68 @@
 import React from "react";
 import { Redirect } from "react-router-dom";
+import ChatEngine from "../engine/chatEngine.js";
+import Button from "./button.js";
+
+import arrow1 from "./img/arrow1.png"
+import arrow2 from "./img/arrow2.png"
+
+function GetObjFromJson(jsonString) {
+  return JSON.parse(jsonString);
+}
+
+function GetJsonFromObj(obj) {
+  return JSON.stringify(obj);
+}
+class CmdLogin {
+  login;
+
+  constructor(login) {
+    this.login = login;
+  }
+}
 
 class Login extends React.Component {
+  // конструктор - кэп
   constructor(props) {
     super(props);
+
+    ChatEngine.AddListener_OnMsg(this.handleOnReceive);
+
     this.state = {
-      username: "",
-      isAuthenticated: false,
-      user: null,
-      isSubmitting: false,
-      errorMessage: "",
+      username: "", // имя пользователя - кэп
+      isAuthenticated: false, // пользователь авторизован
+      isSubmitting: false, // запрос отправлен
     };
+
   }
 
+  // отправить запрос на авторизацию
+  handleLogin () {
+    console.log("login");
+    let cmd = new CmdLogin(this.username);
+    let json = GetJsonFromObj(cmd);
+
+    ChatEngine.Send(json);
+  }
+
+  // обработка ответа сервера
+  handleOnReceive (response) {
+    console.log("on receive -" + response);
+
+    let cmd = GetObjFromJson(response);
+  }
+
+  // ввод логина
+  handleInputChange(event) {
+    console.log(event.target.value);
+
+    this.setState({
+      username: event.target.value
+    });
+  };
+
   render() {
+    // Переход в окно чата
     if (this.state.isAuthenticated) {
       return (
         <Redirect
@@ -24,27 +73,34 @@ class Login extends React.Component {
         />
       );
     }
-
+    // Отображение первой страницы
     return (
       <div className="App">
-        <h1>COMET CHAT</h1>
-        <p>
-          Create an account through your CometChat dashboard or login with one
-          of our test users, superhero1, superhero2, etc.
-        </p>
-        <form className="form" onSubmit={this.onSubmit}>
-          <input onChange={this.handleInputChange} type="text" />
-          <span className="error">{this.state.errorMessage}</span>
-          {this.state.isSubmitting ? (
-            <img alt="Spinner component" className="App-logo" />
-          ) : (
-            <input
-              type="submit"
-              disabled={this.state.username === ""}
-              value="LOGIN"
-            />
-          )}
-        </form>
+	    		<div class="col-lg-12">
+					  <h1>Welcome To MyMessenger</h1>
+					  <h3>Another one handmade application</h3>
+            <h3>Just send message...</h3>
+            <h3>Just for fun :))</h3>
+	    		</div>
+          <div class="col-lg-2">
+	    			<h5>Like a hobby</h5>
+	    			<p>Simple client and simple server as result of learning socket programming.</p>
+	    			<img class="hidden-xs hidden-sm hidden-md" src={arrow1} alt="description"/>
+	    		</div>       
+          <div className="Login">
+            <p>
+              Login with one of your username. It can be anything. 
+              All history doesn't save after logout and your login username too. 
+              Change it every time if you wont.
+            </p>
+            <input onChange = {(event) => this.handleInputChange(event)} type="text" />
+            <Button value="Login" onClick={() => this.handleLogin()} />
+          </div>
+          <div class="col-lg-2">
+	    			<img class="hidden-xs hidden-sm hidden-md" src={arrow2} alt="description"/>
+	    			<h5>Simple Design</h5>
+	    			<p>Minimalistic style of the application with minimal features.</p>
+	    		</div>
       </div>
     );
   }

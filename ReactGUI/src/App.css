@@ -1,5 +1,6 @@
 .App {
   text-align: center;
+  background-color: #143346;
 }
 
 .App-logo {
@@ -36,3 +37,50 @@
     transform: rotate(360deg);
   }
 }
+
+.Login {
+  position: relative;
+  width: 50%;
+  display: inline-block;
+  color: white;
+  order: 1;
+  vertical-align: top;
+  padding: 30px;
+  padding-top: 50px;
+}
+
+.App h1 {
+  margin-top: 30px;
+  color: white;
+  font-family: "Raleway";
+  font-size: 60px;
+}
+
+.App h3 {
+  margin-top: 30px;
+  color: white;
+  font-family: "Raleway";
+  font-size: 30px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Raleway";
+}
+
+.col-lg-12 {
+  padding: 15px;
+}
+
+.col-lg-2 {
+  width: 16.666666666666664%;
+  display: inline-block;
+  color: white;
+};
+
+.col-lg-2, .col-lg-12 {
+  position: relative;
+  min-height: 1px;
+  padding-right: 15px;
+  padding-left: 15px;
+};
+
