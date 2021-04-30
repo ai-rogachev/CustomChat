@@ -8,6 +8,10 @@ ol, ul {
   padding-left: 30px;
 }
 
+.Login input {
+  text-align: center;
+}
+
 input[type=text],
 input[type=password] {
   width: 100%;
