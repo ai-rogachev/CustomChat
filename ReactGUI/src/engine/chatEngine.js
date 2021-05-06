@@ -36,6 +36,9 @@ export default class ChatEngine {
 
     // отправить сообщение на сервер
     static Send(msg) {
+        console.log(msg);
+        console.log(ChatEngine.#self.socket);
+        
         ChatEngine.#self.socket.send(msg);
     }
 

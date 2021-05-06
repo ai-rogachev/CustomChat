@@ -15,9 +15,11 @@ function GetJsonFromObj(obj) {
 }
 class CmdLogin {
   login;
+  static type;
 
   constructor(log) {
     this.login = log;
+    this.type = "login";
   }
 }
 

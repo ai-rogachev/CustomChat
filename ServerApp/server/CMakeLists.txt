@@ -10,13 +10,16 @@ set(EXTERN_INCLUDE_DIR ${PROJECT_SOURCE_DIR}/../extern)
 file(GLOB SERVER_SOURCECS
     ${INCLUDE_DIR}/*.h
     ${SRC_DIR}/*.cpp
+    ${INCLUDE_DIR}/commands/*.h
+    ${SRC_DIR}/commands/*.cpp
     )
 	
 # создать выходной файл EXE
 add_executable(${This} ${SERVER_SOURCECS})
+
 set_target_properties(${This} 
     PROPERTIES FOLDER Applications
-    INCLUDE_DIRECTORIES "${EXTERN_INCLUDE_DIR}/rapidjson/include;"
+    INCLUDE_DIRECTORIES "${EXTERN_INCLUDE_DIR}/rapidjson/include;${INCLUDE_DIR};${INCLUDE_DIR}/commands;"
     )
 target_link_libraries(${This} PUBLIC socket_lib)
 
