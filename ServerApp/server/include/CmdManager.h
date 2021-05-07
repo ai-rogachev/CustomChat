@@ -4,17 +4,17 @@
 	Добавить в JSON поле "тип команды" - название, чтобы понять
 	кой класс команды создавать
 */
+#pragma once
+
 #include <memory>
 #include <string>
 
-#include "rapidjson/document.h"
-
-#include "Command.h"
 #include "ICmdReceiver.h"
 
 namespace PublicChat
 {
 	class Client;
+	class Command;
 
 	class CmdManager
 	{
@@ -22,6 +22,11 @@ namespace PublicChat
 		CmdManager(ICmdReceiver* pReceiver);
 		~CmdManager();
 
+		void ExecuteRequest(
+			const std::shared_ptr<Client>& client,
+			std::shared_ptr<std::string> request);
+	
+	private:
 		std::unique_ptr<Command> CreateCommand(
 			const std::shared_ptr<Client>& client,
 			std::shared_ptr<std::string> request);

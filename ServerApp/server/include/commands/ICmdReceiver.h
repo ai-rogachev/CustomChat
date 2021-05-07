@@ -11,6 +11,5 @@ namespace PublicChat
 	class ICmdReceiver
 	{
 	public:
-		virtual void Login(std::shared_ptr<Client> client) = 0;
 	};
 }

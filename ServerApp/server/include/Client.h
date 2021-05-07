@@ -18,13 +18,18 @@ namespace PublicChat
 			Sockets::ServerSocket::OnReceived onReceived,
 			Sockets::ServerSocket::OnClosed onClosed);
 
+		bool IsAuthorized();
+		void Login(const std::string& name);
+		void Logout();
+
 	private:
 		void OnReceive(const std::string& msg);
 		void OnClose();
 
-
 	private:
 		ClientType m_srvClient;
+		bool m_bAuthorization;
+		std::string m_name;
 	};
 
 }

@@ -1,6 +1,7 @@
 /*
 
 */
+#pragma once
 
 #include "IHandler.h"
 

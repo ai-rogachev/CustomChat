@@ -19,11 +19,8 @@ namespace PublicChat
 		void AcceptClient(ClientType&& client);
 		void CreateRoom(const std::string& id);
 
-		// Inherited via ICmdReceiver
-		virtual void Login(std::shared_ptr<Client> client) override;
-
 	private:
-		void OnReceiveMessage(
+		void OnReceiveRequest(
 			const std::shared_ptr<Client>& client,
 			std::shared_ptr<std::string> message
 		);

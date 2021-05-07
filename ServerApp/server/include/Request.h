@@ -3,6 +3,7 @@
 
 	Оболочка для входящего текста
 */
+#pragma once
 
 class Request
 {

@@ -23,7 +23,7 @@ namespace PublicChat
 			//if (!client)
 			//	return;
 			auto message = std::make_shared<std::string>(msg);
-			this->OnReceiveMessage(newClient, message);
+			this->OnReceiveRequest(newClient, message);
 		};
 
 		auto OnClose = [clientWeak, this]()
@@ -44,12 +44,11 @@ namespace PublicChat
 			//insert(std::make_pair(id, room));
 	}
 
-	void PublicChat::OnReceiveMessage(
+	void PublicChat::OnReceiveRequest(
 		const std::shared_ptr<Client>& client,
-		std::shared_ptr<std::string> message)
+		std::shared_ptr<std::string> request)
 	{
-		auto command = m_cmdManager->CreateCommand(client, message);
-		command->Execute();
+		m_cmdManager->ExecuteRequest(client, request);
 	}
 
 	void PublicChat::OnClosed(const std::shared_ptr<Client>& client)
@@ -63,8 +62,5 @@ namespace PublicChat
 		return;
 
 		m_rooms[roomName]->Leave(client);
-	}
-	void PublicChat::Login(std::shared_ptr<Client> client)
-	{
 	}
 }  

@@ -1,5 +1,6 @@
 /*
 */
+#pragma once
 
 #include <string>
 #include <memory>
@@ -20,9 +21,13 @@ namespace PublicChat
 
 		// Inherited via Command
 		virtual void Execute() const override;
+		virtual std::string ToJSON() override;
+
 	private:
 		std::string m_error;
 		std::shared_ptr<Client> m_client;
+
+		static std::string m_type;
 	};
 
 }

@@ -1,6 +1,7 @@
 /*
 */
 
+#include "rapidjson/document.h"
 #include "rapidjson/writer.h"
 #include "rapidjson/stringbuffer.h"
 
@@ -43,12 +44,20 @@ namespace PublicChat
 
 		if (type.compare(CmdLogin::Type()) == 0)
 		{
-			auto command = std::make_unique<CmdLogin>(client, m_pReceiver);
+			auto command = std::make_unique<CmdLogin>(client);
 			InitCmdLogin(doc, command);
 			return command;
 		}
 		// создать команду
 		return std::make_unique<CmdError>(client, "ERROR: can't parse command");
+	}
+
+	void CmdManager::ExecuteRequest(
+		const std::shared_ptr<Client>& client,
+		std::shared_ptr<std::string> request)
+	{
+		auto cmd = CreateCommand(client, request);
+		cmd->Execute();
 	}
 
 }

@@ -1,10 +1,11 @@
 #include "CmdLogin.h"
+#include "CmdAcceptLogin.h"
 
 namespace PublicChat
 {
-	CmdLogin::CmdLogin(std::shared_ptr<Client> client
-		, ICmdReceiver* receiver) : 
-		base(receiver),
+	std::string CmdLogin::m_type = "login";
+
+	CmdLogin::CmdLogin(std::shared_ptr<Client> client) : 
 		m_client(client)
 	{
 	}
@@ -15,7 +16,12 @@ namespace PublicChat
 
 	void CmdLogin::Execute() const
 	{
-		m_pReceiver->Login(m_client);
+		m_client->Login(m_login);
+
+		auto cmd = std::make_shared<CmdAcceptLogin>();
+		auto response = cmd->ToJSON();
+
+		m_client->Send(response);
 	}
 
 	void CmdLogin::SetLogin(const std::string login)
@@ -24,6 +30,6 @@ namespace PublicChat
 	}
 	std::string CmdLogin::Type()
 	{
-		return std::string("login");
+		return m_type;
 	}
 }

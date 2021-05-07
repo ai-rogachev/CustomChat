@@ -6,12 +6,16 @@
 */
 #pragma once
 
+#include <string>
+
 namespace PublicChat
 {
 	class Command
 	{
 	public:
 		virtual ~Command();
+		virtual std::string ToJSON();
+		
 		virtual void Execute() const = 0;
 	};
 }

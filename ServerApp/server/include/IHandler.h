@@ -3,6 +3,7 @@
 
 	Цепочка обработчиков входящего или исходящего запроса
 */
+#pragma once
 
 #include <memory>
 #include <string>

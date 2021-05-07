@@ -3,27 +3,30 @@
 */
 #pragma once
 
-#include "CommandEx.h"
+#include <memory>
+#include <string>
+
+#include "Client.h"
+#include "Command.h"
 
 namespace PublicChat
 {
-	class CmdLogin : public CommandEx
+	class CmdLogin : public Command
 	{
-		using base = CommandEx;
 	public:
-		CmdLogin(
-			std::shared_ptr<Client> client,
-			ICmdReceiver* receiver);
+		CmdLogin(std::shared_ptr<Client> client);
 		~CmdLogin();
 
+		static std::string Type();
+		
 		// Inherited via CommandEx
 		virtual void Execute() const override;
 
 		void SetLogin(const std::string login);
-		static std::string Type();
 
 	private:
 		std::shared_ptr<Client> m_client;
 		std::string m_login;
+		static std::string m_type;
 	};
 }
