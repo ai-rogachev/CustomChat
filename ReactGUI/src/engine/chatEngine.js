@@ -12,8 +12,12 @@ export default class ChatEngine {
         this.socket.onopen = function(e) {
             console.log("[open] Соединение 1 установлено");
         };
-        this.socket.onmessage = this.OnMessage;
-        this.socket.onerror = this.onError;
+        this.socket.onmessage = event => {
+            console.debug("WebSocket message received:", event);
+            
+            ChatEngine.OnMessage(event);
+        };
+        this.socket.onerror = ChatEngine.onError;
     }
 
     static Init() {
@@ -21,15 +25,16 @@ export default class ChatEngine {
     }
 
     static OnMessage(event) {
-        for (let index = 0; index < this.DonMsg.length; index++) {
-            const callback = this.#onMsg[index];
-            callback(event);
+        console.log("OnMessage");
+        for (let index = 0; index < ChatEngine.#onMsg.length; index++) {
+            const callback = ChatEngine.#onMsg[index];
+            callback(event.data);
         }
     }
 
     static onError(error) {
-        for (let index = 0; index < this.#onError.length; index++) {
-            const callback = this.#onMsg[index];
+        for (let index = 0; index < ChatEngine.#onError.length; index++) {
+            const callback = ChatEngine.#onMsg[index];
             callback(error);
         }
     }

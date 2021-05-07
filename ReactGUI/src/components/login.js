@@ -6,9 +6,9 @@ import Button from "./button.js";
 import arrow1 from "./img/arrow1.png"
 import arrow2 from "./img/arrow2.png"
 
-// function GetObjFromJson(jsonString) {
-//   return JSON.parse(jsonString);
-// }
+function GetObjFromJson(jsonString) {
+  return JSON.parse(jsonString);
+}
 
 function GetJsonFromObj(obj) {
   return JSON.stringify(obj);
@@ -28,7 +28,7 @@ class Login extends React.Component {
   constructor(props) {
     super(props);
 
-    ChatEngine.AddListener_OnMsg(this.handleOnReceive);
+    ChatEngine.AddListener_OnMsg((response) => this.handleOnReceive(response));
 
     this.state = {
       username: "", // имя пользователя - кэп
@@ -36,7 +36,7 @@ class Login extends React.Component {
       isSubmitting: false, // запрос отправлен
     };
 
-  }
+  };
 
   // отправить запрос на авторизацию
   handleLogin () {
@@ -46,14 +46,24 @@ class Login extends React.Component {
     console.log(json);
 
     ChatEngine.Send(json);
-  }
+  };
 
   // обработка ответа сервера
   handleOnReceive (response) {
-    console.log("on receive -" + response);
+    console.log(response);
 
-    //let cmd = GetObjFromJson(response);
-  }
+    let cmd = GetObjFromJson(response);
+    if (cmd.type === "error")
+    {
+      alert("ОШИБКА: " + cmd.text);
+    }
+    else if (cmd.type === "accept_login")
+    {
+      this.setState(
+        {isAuthenticated: true}
+      );
+    }
+  };
 
   // ввод логина
   handleInputChange(event) {
@@ -68,7 +78,7 @@ class Login extends React.Component {
       return (
         <Redirect
           to={{
-            pathname: "./publicChat.js",
+            pathname: "./chat",
             state: { user: this.state.user },
           }}
         />
@@ -80,8 +90,6 @@ class Login extends React.Component {
 	    		<div className="col-lg-12">
 					  <h1>Welcome To MyMessenger</h1>
 					  <h3>Another one handmade application</h3>
-            <h3>Just send message...</h3>
-            <h3>Just for fun :))</h3>
 	    		</div>
           <div className="col-lg-2">
 	    			<h5>Like a hobby</h5>
@@ -101,6 +109,10 @@ class Login extends React.Component {
 	    			<img className="hidden-xs hidden-sm hidden-md" src={arrow2} alt="description"/>
 	    			<h5>Simple Design</h5>
 	    			<p>Minimalistic style of the application with minimal features.</p>
+	    		</div>
+          <div className="col-lg-12">
+            <h3>Just send message...</h3>
+            <h3>Just for fun :))</h3>
 	    		</div>
       </div>
     );
