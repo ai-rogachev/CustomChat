@@ -49,6 +49,14 @@
   padding-top: 50px;
 }
 
+.Login .button {
+  margin-top: 10px;
+}
+
+.Login input {
+  text-align: center;
+}
+
 .App h1 {
   margin-top: 30px;
   color: white;
