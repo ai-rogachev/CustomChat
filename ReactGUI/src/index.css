@@ -45,27 +45,60 @@ input[type=password] {
 }
 
 .user-input-area {
-  display: flex;
-  flex-direction: column;
-  padding: 10px;
+  margin-top: 5px;
+  margin-right: 20px;
+  width: 30%;
+}
+
+.user-input-area .button{
+  width: 100%;
+  height: 30px;
+  margin-top: 10px;
 }
 
 .reg-name {
   width: 100%;
-  padding-bottom: 10px;
 }
 
 .input-chat-box {
   width: 100%;
+  height: 40px;
+  display: flex;
+  margin-top: 5px;
+  flex-direction: row;
+}
+
+.input-chat-box .button {
+  border-radius: 10px; 
+  margin-left: 10px;
+  height: auto;
 }
 
 .common-chat {
   display: flex;
-  flex-direction: column;
   flex-basis: 50%;
+  flex-direction: column;
   height: 100%;
   padding: 10px;
   box-sizing: border-box;
+}
+
+.common-chat-header {
+  display: flex;
+  flex-direction: row;
+}
+
+.common-chat-header .button {
+  margin-top: auto;
+  margin-bottom: auto;
+  margin-left: auto;
+  height: 30px;
+  border-radius: 0px; 
+  background: #4eb5e5;
+}
+
+.common-chat-header .label {
+  width: auto;
 }
 
 .label {
@@ -76,26 +109,26 @@ input[type=password] {
 }
 
 .input-box {
-  width: 100%;
+  width: auto;
 }
 
 .text-box {
   width: 100%;
-  height: inherit;
+  border-radius: 10px; 
   -webkit-box-sizing: border-box;
   -moz-box-sizing: border-box;
   box-sizing: border-box;  
 }
 
 .button {
-  width: 100%;
   height: 40px;
+  width: 30%;
   border: none;
-  margin-top: 5px;
   background-color: #4CAF50;
   color: white;
   font-size: 16px;
   cursor: pointer;
+  border-radius: 20px; 
 }
 /*
 div > div {  
@@ -122,6 +155,7 @@ div > div {
 
 .chatWindow {
   display: grid;
+  height: 100%;
   grid-column-start: 2;
   grid-column-end: 9;
   grid-row-start: 1;
@@ -141,21 +175,23 @@ div > div {
 /* M E S S A G E S */
 
 .chat {
+  height: 70%;
   list-style: none;
   background: none;
   margin: 0;
   padding: 0 0 50px 0;
   margin-top: 60px;
   margin-bottom: 10px;
-  max-height: 400px;
-  overflow: scroll;
+  overflow: hidden;
   scroll-behavior: smooth;
 }
+
 .chat li {
   padding: 0.5rem;
   overflow: hidden;
   display: flex;
 }
+
 .chat .avatar {
   position: relative;
   display: block;

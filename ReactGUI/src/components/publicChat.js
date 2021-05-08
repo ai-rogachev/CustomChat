@@ -120,24 +120,35 @@ class PublicChat extends React.Component {
         <div id="main">
           <div className="user-input-area">
             <div className="reg-name">
-              <Label value="Enter your name:" />
+              <Label value="Enter room id:" />
               <InputBox />
               <Button
-                value="Join to chat"
+                value="Join"
                 //onClick = { () => this.handleConnect() }
               />
-            </div>
-            <div className="input-chat-box">
-              <TextBox
-                inValue={inputMessage}
-                onTextChange={this.handleInputMessage}
+              <Button
+                value="Leave"
+                //onClick = { () => this.handleConnect() }
               />
-              <Button value="Send" onClick={() => this.handleSendText()} />
+              <Label value="Manual: For start to chat enter the room id." />
             </div>
           </div>
           <div className="common-chat">
-            <Label value="Common chat" />
+            <div className="common-chat-header">
+              <Label value="Common chat" />
+              <Button
+                  value="Logout"
+                  //onClick = { () => this.handleConnect() }
+              />
+            </div>
             <ChatView allMessages={this.state.allMessages} />
+            <div className="input-chat-box">
+                <TextBox
+                  inValue={inputMessage}
+                  onTextChange={this.handleInputMessage}
+                  />
+                <Button value="Send" onClick={() => this.handleSendText()} />
+            </div>
           </div>
         </div>
       </div>

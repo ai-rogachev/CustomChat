@@ -37,3 +37,4 @@ ReactGUI/.eslintcache
 
 # server - local folder
 ServerApp/out
+*.jpg
