@@ -2,12 +2,14 @@
 
 namespace PublicChat
 {
-	const std::string roomName = "public";
-
 	PublicChat::PublicChat()
 	{
-		m_cmdManager = std::make_unique<CmdManager>(this);
-		CreateRoom(roomName);
+		m_cmdManager = std::make_unique<CommandManager>(this);
+	}
+
+	void PublicChat::Login(const std::shared_ptr<Client>& client)
+	{
+		m_authClients.emplace_back(client);
 	}
 
 	void PublicChat::AcceptClient(ClientType&& client)
@@ -37,11 +39,25 @@ namespace PublicChat
 		newClient->Start(onReceived, OnClose);
 	}
 
-	void PublicChat::CreateRoom(const std::string& id)
+	Room* PublicChat::CreateRoom(const std::string& id)
 	{
 		auto room = std::make_unique<Room>(id);
 		m_rooms.emplace(id, std::move(room));
-			//insert(std::make_pair(id, room));
+
+		return m_rooms[id].get();
+	}
+
+	void PublicChat::RemoveRoom(const std::string& id)
+	{
+		m_rooms.erase(id);
+	}
+
+	Room* PublicChat::GetRoom(const std::string& id)
+	{
+		if (m_rooms.find(id) == m_rooms.end())
+			return nullptr;
+
+		return m_rooms[id].get();
 	}
 
 	void PublicChat::OnReceiveRequest(
@@ -58,9 +74,15 @@ namespace PublicChat
 				return client.get() == item.get();
 			}
 		);
-
-		return;
-
-		m_rooms[roomName]->Leave(client);
+		
+		m_authClients.remove_if(
+			[&client](const client_type& item) {
+				return client.get() == item.get();
+			}
+		);
+		
+		std::string roomId = client->GetRoom();
+		if (!roomId.empty())
+			m_rooms[roomId]->Leave(client);
 	}
 }  

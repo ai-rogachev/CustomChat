@@ -22,6 +22,11 @@ namespace PublicChat
 		void Login(const std::string& name);
 		void Logout();
 
+		std::string GetName();
+
+		void SetRoom(const std::string& id);
+		std::string GetRoom();
+
 	private:
 		void OnReceive(const std::string& msg);
 		void OnClose();
@@ -30,6 +35,8 @@ namespace PublicChat
 		ClientType m_srvClient;
 		bool m_bAuthorization;
 		std::string m_name;
+
+		std::string m_curRoom;
 	};
 
 }

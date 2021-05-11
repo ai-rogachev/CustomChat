@@ -10,7 +10,6 @@
 
 namespace PublicChat
 {
-
 	class CmdError : public Command
 	{
 	public:
@@ -22,6 +21,8 @@ namespace PublicChat
 		// Inherited via Command
 		virtual void Execute() const override;
 		virtual std::string ToJSON() override;
+
+		static std::string Type();
 
 	private:
 		std::string m_error;

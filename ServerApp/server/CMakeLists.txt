@@ -12,6 +12,10 @@ file(GLOB SERVER_SOURCECS
     ${SRC_DIR}/*.cpp
     ${INCLUDE_DIR}/commands/*.h
     ${SRC_DIR}/commands/*.cpp
+    ${INCLUDE_DIR}/requests/*.h
+    ${SRC_DIR}/requests/*.cpp
+    ${INCLUDE_DIR}/responses/*.h
+    ${SRC_DIR}/responses/*.cpp
     )
 	
 # создать выходной файл EXE
@@ -19,7 +23,7 @@ add_executable(${This} ${SERVER_SOURCECS})
 
 set_target_properties(${This} 
     PROPERTIES FOLDER Applications
-    INCLUDE_DIRECTORIES "${EXTERN_INCLUDE_DIR}/rapidjson/include;${INCLUDE_DIR};${INCLUDE_DIR}/commands;"
+    INCLUDE_DIRECTORIES "${EXTERN_INCLUDE_DIR}/rapidjson/include;${INCLUDE_DIR};${INCLUDE_DIR}/commands;${INCLUDE_DIR}/responses;${INCLUDE_DIR}/requests;"
     )
 target_link_libraries(${This} PUBLIC socket_lib)
 

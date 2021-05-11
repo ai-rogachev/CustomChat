@@ -1,9 +1,10 @@
 #pragma once
 
 #include <map>
+#include <mutex>
 
 #include "Client.h"
-#include "CmdManager.h"
+#include "CommandManager.h"
 #include "ICmdReceiver.h"
 #include "Room.h"
 
@@ -16,8 +17,14 @@ namespace PublicChat
 	public:
 		PublicChat();
 
+		void Login(const std::shared_ptr<Client>& client);
+
 		void AcceptClient(ClientType&& client);
-		void CreateRoom(const std::string& id);
+		
+		Room* CreateRoom(const std::string& id) override;
+		void RemoveRoom(const std::string& id) override;
+
+		Room* GetRoom(const std::string& id) override;
 
 	private:
 		void OnReceiveRequest(
@@ -30,9 +37,16 @@ namespace PublicChat
 		);
 
 	private:
-		std::map<std::string, std::unique_ptr<Room>> m_rooms;
-		std::list<client_type> m_onlineClients;
+		std::mutex m_mutex;
 
-		std::unique_ptr<CmdManager> m_cmdManager;
+		std::map<std::string, std::unique_ptr<Room>> m_rooms;
+		
+		// подключенные клиенты
+		std::list<client_type> m_onlineClients;
+		
+		// авторизованные пользователи
+		std::list<client_type> m_authClients;
+
+		std::unique_ptr<CommandManager> m_cmdManager;
 	};
 }

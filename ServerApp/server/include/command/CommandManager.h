@@ -16,11 +16,11 @@ namespace PublicChat
 	class Client;
 	class Command;
 
-	class CmdManager
+	class CommandManager
 	{
 	public:
-		CmdManager(ICmdReceiver* pReceiver);
-		~CmdManager();
+		CommandManager(ICmdReceiver* pReceiver);
+		~CommandManager();
 
 		void ExecuteRequest(
 			const std::shared_ptr<Client>& client,
@@ -30,6 +30,10 @@ namespace PublicChat
 		std::unique_ptr<Command> CreateCommand(
 			const std::shared_ptr<Client>& client,
 			std::shared_ptr<std::string> request);
+
+		std::unique_ptr<Command> GetCommand(std::string type,
+			const std::shared_ptr<Client>& client,
+			rapidjson::Document& doc);
 
 	private:
 		ICmdReceiver* m_pReceiver;

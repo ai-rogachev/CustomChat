@@ -16,7 +16,9 @@ namespace PublicChat
 
 		void Join(std::shared_ptr<Client> client);
 		void Leave(std::shared_ptr<Client> client);
-	
+		std::list<std::string> GetParticipants();
+		bool IsClientInRoom(const std::string& name);
+
 		/// <summary>
 		/// Отправить всем участникам группы
 		/// </summary>

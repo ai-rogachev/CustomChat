@@ -7,14 +7,16 @@
 #include <string>
 
 #include "Client.h"
-#include "Command.h"
+#include "CommandEx.h"
 
 namespace PublicChat
 {
-	class CmdLogin : public Command
+	class CmdLogin : public CommandEx
 	{
+		using base = CommandEx;
 	public:
-		CmdLogin(std::shared_ptr<Client> client);
+		CmdLogin(std::shared_ptr<Client> client,
+			ICmdReceiver* receiver);
 		~CmdLogin();
 
 		static std::string Type();
