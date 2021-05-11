@@ -4,13 +4,13 @@
 
 namespace PublicChat
 {
-	class CmdMessage : public CommandEx
+	class ReqMessage : public CommandEx
 	{
 		using base = CommandEx;
 	public:
-		CmdMessage(std::shared_ptr<Client> client,
-			ICmdReceiver* receiver);
-		~CmdMessage();
+		ReqMessage(std::shared_ptr<Client> client,
+			IReqReceiver* receiver);
+		~ReqMessage();
 
 		// Inherited via CommandEx
 		virtual void Execute() const override;

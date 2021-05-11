@@ -2,7 +2,7 @@
 #include <iostream>
 #include <thread>
 
-#include "..\include\PublicChat.h"
+#include "PublicChat.h"
 
 namespace
 {

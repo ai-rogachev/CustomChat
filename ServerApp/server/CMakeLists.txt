@@ -10,8 +10,8 @@ set(EXTERN_INCLUDE_DIR ${PROJECT_SOURCE_DIR}/../extern)
 file(GLOB SERVER_SOURCECS
     ${INCLUDE_DIR}/*.h
     ${SRC_DIR}/*.cpp
-    ${INCLUDE_DIR}/commands/*.h
-    ${SRC_DIR}/commands/*.cpp
+    ${INCLUDE_DIR}/command/*.h
+    ${SRC_DIR}/command/*.cpp
     ${INCLUDE_DIR}/requests/*.h
     ${SRC_DIR}/requests/*.cpp
     ${INCLUDE_DIR}/responses/*.h
@@ -23,7 +23,7 @@ add_executable(${This} ${SERVER_SOURCECS})
 
 set_target_properties(${This} 
     PROPERTIES FOLDER Applications
-    INCLUDE_DIRECTORIES "${EXTERN_INCLUDE_DIR}/rapidjson/include;${INCLUDE_DIR};${INCLUDE_DIR}/commands;${INCLUDE_DIR}/responses;${INCLUDE_DIR}/requests;"
+    INCLUDE_DIRECTORIES "${EXTERN_INCLUDE_DIR}/rapidjson/include;${INCLUDE_DIR};${INCLUDE_DIR}/command;${INCLUDE_DIR}/responses;${INCLUDE_DIR}/requests;"
     )
 target_link_libraries(${This} PUBLIC socket_lib)
 

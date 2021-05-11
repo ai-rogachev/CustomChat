@@ -6,11 +6,11 @@
 
 namespace PublicChat
 {
-	class CmdAcceptLogin : public Command
+	class ResAcceptLogin : public Command
 	{
 	public:
-		CmdAcceptLogin();
-		~CmdAcceptLogin();
+		ResAcceptLogin();
+		~ResAcceptLogin();
 
 		// Inherited via Command
 		virtual void Execute() const override;

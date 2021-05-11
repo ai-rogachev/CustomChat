@@ -3,28 +3,28 @@
 #include "rapidjson/writer.h"
 #include "rapidjson/stringbuffer.h"
 
-#include "CmdError.h"
+#include "ResError.h"
 
 namespace PublicChat
 {
-	std::string CmdError::m_type = "error";
+	std::string ResError::m_type = "error";
 
-	CmdError::CmdError(std::shared_ptr<Client> client, 
+	ResError::ResError(std::shared_ptr<Client> client, 
 		std::string error) :
 		m_client(client),
 		m_error(error)
 	{
 	}
 
-	CmdError::~CmdError()
+	ResError::~ResError()
 	{
 	}
 
-	void CmdError::Execute() const
+	void ResError::Execute() const
 	{
 		m_client->Send(m_error);
 	}
-	std::string CmdError::ToJSON()
+	std::string ResError::ToJSON()
 	{
 		rapidjson::Value jsonVal;
 		rapidjson::Document doc;

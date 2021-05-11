@@ -1,32 +1,35 @@
-#include "CmdLogout.h"
-#include "CmdResponse.h"
+#include "ResResponse.h"
+#include "ReqLogout.h"
+#include"Room.h"
 
 namespace PublicChat
 {
-	CmdLogout::CmdLogout(std::shared_ptr<Client> client, ICmdReceiver* receiver)
+	std::string ReqLogout::m_type = "logout";
+
+	ReqLogout::ReqLogout(std::shared_ptr<Client> client, IReqReceiver* receiver) :
+		base(receiver),
+		m_client(client)
 	{
 	}
-	CmdLogout::~CmdLogout()
+
+	ReqLogout::~ReqLogout()
 	{
 	}
-	void CmdLogout::Execute() const
+	void ReqLogout::Execute() const
 	{
-		// получить id текущей комнаты 
-
-		// получить конмнату в которой 
-		// находится текущий пользователь
-
-		// удалить пользователя из комнаты
-
 		// удалить пользователя из списка 
 		// авторизованных пользователей
+		m_pReceiver->Logout(m_client);
 
 		// отправить ошибку или сообщение 
 		// об успешном выполнении
-
-		auto cmd = std::make_shared<CmdResponse>();
+		auto cmd = std::make_shared<ResResponse>();
 		auto response = cmd->ToJSON();
 
 		m_client->Send(response);
+	}
+	std::string ReqLogout::Type()
+	{
+		return m_type;
 	}
 }

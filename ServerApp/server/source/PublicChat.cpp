@@ -85,4 +85,22 @@ namespace PublicChat
 		if (!roomId.empty())
 			m_rooms[roomId]->Leave(client);
 	}
+	void PublicChat::Logout(const std::shared_ptr<Client>& client)
+	{
+		// получить id текущей комнаты 
+		std::string roomId = client->GetRoom();
+
+		// получить конмнату в которой 
+		// находится текущий пользователь
+		auto room = GetRoom(roomId);
+
+		// удалить пользователя из комнаты
+		room->Leave(client);
+
+		m_authClients.remove_if(
+			[&client](const client_type& item) {
+				return client.get() == item.get();
+			}
+		);
+	}
 }  

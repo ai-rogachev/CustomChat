@@ -3,25 +3,25 @@
 #include "rapidjson/writer.h"
 #include "rapidjson/stringbuffer.h"
 
-#include "CmdAcceptLogin.h"
+#include "ResAcceptLogin.h"
 
 namespace PublicChat
 {
-	std::string CmdAcceptLogin::m_type = "accept_login";
+	std::string ResAcceptLogin::m_type = "accept_login";
 
-	CmdAcceptLogin::CmdAcceptLogin()
+	ResAcceptLogin::ResAcceptLogin()
 	{
 	}
 
-	CmdAcceptLogin::~CmdAcceptLogin()
+	ResAcceptLogin::~ResAcceptLogin()
 	{
 	}
 
-	void CmdAcceptLogin::Execute() const
+	void ResAcceptLogin::Execute() const
 	{
 	}
 
-	std::string CmdAcceptLogin::ToJSON()
+	std::string ResAcceptLogin::ToJSON()
 	{
 		rapidjson::Value jsonVal;
 		rapidjson::Document doc;

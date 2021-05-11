@@ -9,17 +9,19 @@
 #include <memory>
 #include <string>
 
-#include "ICmdReceiver.h"
+#include "rapidjson/document.h"
+
+#include "IReqReceiver.h"
 
 namespace PublicChat
 {
 	class Client;
 	class Command;
-
+	
 	class CommandManager
 	{
 	public:
-		CommandManager(ICmdReceiver* pReceiver);
+		CommandManager(IReqReceiver* pReceiver);
 		~CommandManager();
 
 		void ExecuteRequest(
@@ -36,6 +38,6 @@ namespace PublicChat
 			rapidjson::Document& doc);
 
 	private:
-		ICmdReceiver* m_pReceiver;
+		IReqReceiver* m_pReceiver;
 	};
 }

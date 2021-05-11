@@ -4,11 +4,11 @@
 
 namespace PublicChat
 {
-	class CmdResponse : public Command
+	class ResResponse : public Command
 	{
 	public:
-		CmdResponse();
-		~CmdResponse();
+		ResResponse();
+		~ResResponse();
 
 		void Execute() const;
 		std::string ToJSON();

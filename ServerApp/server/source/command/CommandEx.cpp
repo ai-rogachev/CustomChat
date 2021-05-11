@@ -2,7 +2,7 @@
 
 namespace PublicChat
 {
-	CommandEx::CommandEx(ICmdReceiver* receiver) :
+	CommandEx::CommandEx(IReqReceiver* receiver) :
 		m_pReceiver(receiver)
 	{
 	}

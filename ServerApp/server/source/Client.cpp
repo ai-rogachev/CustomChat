@@ -45,6 +45,20 @@ namespace PublicChat
 		m_bAuthorization = false;
 	}
 
+	std::string Client::GetName()
+	{
+		return std::string();
+	}
+
+	void Client::SetRoom(const std::string& id)
+	{
+	}
+
+	std::string Client::GetRoom()
+	{
+		return std::string();
+	}
+
 	void Client::OnReceive(const std::string& msg)
 	{
 	}

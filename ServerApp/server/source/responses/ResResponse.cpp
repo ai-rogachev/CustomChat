@@ -3,25 +3,25 @@
 #include "rapidjson/writer.h"
 #include "rapidjson/stringbuffer.h"
 
-#include "CmdResponse.h"
+#include "ResResponse.h"
 
 namespace PublicChat
 {
-	std::string CmdResponse::m_type = "response";
+	std::string ResResponse::m_type = "response";
 
-	CmdResponse::CmdResponse()
+	ResResponse::ResResponse()
 	{
 	}
 
-	CmdResponse::~CmdResponse()
+	ResResponse::~ResResponse()
 	{
 	}
 
-	void CmdResponse::Execute() const
+	void ResResponse::Execute() const
 	{
 	}
 
-	std::string CmdResponse::ToJSON()
+	std::string ResResponse::ToJSON()
 	{
 		rapidjson::Value jsonVal;
 		rapidjson::Document doc;

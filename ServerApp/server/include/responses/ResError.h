@@ -10,13 +10,13 @@
 
 namespace PublicChat
 {
-	class CmdError : public Command
+	class ResError : public Command
 	{
 	public:
-		CmdError(
+		ResError(
 			std::shared_ptr<Client> client,
 			std::string error);
-		~CmdError();
+		~ResError();
 
 		// Inherited via Command
 		virtual void Execute() const override;

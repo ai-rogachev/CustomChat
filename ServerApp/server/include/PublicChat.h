@@ -5,12 +5,11 @@
 
 #include "Client.h"
 #include "CommandManager.h"
-#include "ICmdReceiver.h"
-#include "Room.h"
+#include "IReqReceiver.h"
 
 namespace PublicChat
 {
-	class PublicChat : public ICmdReceiver
+	class PublicChat : public IReqReceiver
 	{
 		using client_type = std::shared_ptr<Client>;
 
@@ -48,5 +47,8 @@ namespace PublicChat
 		std::list<client_type> m_authClients;
 
 		std::unique_ptr<CommandManager> m_cmdManager;
+
+		// Inherited via IReqReceiver
+		virtual void Logout(const std::shared_ptr<Client>& client) override;
 	};
 }

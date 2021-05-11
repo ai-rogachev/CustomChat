@@ -11,13 +11,13 @@
 
 namespace PublicChat
 {
-	class CmdLogin : public CommandEx
+	class ReqLogin : public CommandEx
 	{
 		using base = CommandEx;
 	public:
-		CmdLogin(std::shared_ptr<Client> client,
-			ICmdReceiver* receiver);
-		~CmdLogin();
+		ReqLogin(std::shared_ptr<Client> client,
+			IReqReceiver* receiver);
+		~ReqLogin();
 
 		static std::string Type();
 		

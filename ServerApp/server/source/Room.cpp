@@ -25,6 +25,16 @@ namespace PublicChat
 		);
 	}
 
+	std::list<std::string> Room::GetParticipants()
+	{
+		return std::list<std::string>();
+	}
+
+	bool Room::IsClientInRoom(const std::string& name)
+	{
+		return false;
+	}
+
 	void Room::Deliver(std::shared_ptr<std::string> msg)
 	{
 		std::lock_guard<std::mutex> lock(m_mutex);
@@ -32,5 +42,9 @@ namespace PublicChat
 		{
 			client->Send(*msg);
 		}
+	}
+	std::string Room::GetId()
+	{
+		return std::string();
 	}
 }

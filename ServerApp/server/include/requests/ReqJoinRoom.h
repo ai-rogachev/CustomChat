@@ -4,11 +4,11 @@
 
 namespace PublicChat
 {
-	class CmdJoinRoom : public CommandEx
+	class ReqJoinRoom : public CommandEx
 	{
 	public:
-		CmdJoinRoom(const std::shared_ptr<Client>& client, ICmdReceiver* receiver);
-		~CmdJoinRoom();
+		ReqJoinRoom(const std::shared_ptr<Client>& client, IReqReceiver* receiver);
+		~ReqJoinRoom();
 
 		// Inherited via CommandEx
 		virtual void Execute() const override;
@@ -21,6 +21,5 @@ namespace PublicChat
 		std::shared_ptr<Client> m_client;
 
 		static std::string m_type;
-
 	};
 }

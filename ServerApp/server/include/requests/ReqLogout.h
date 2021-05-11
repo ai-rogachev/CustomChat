@@ -4,17 +4,16 @@
 
 namespace PublicChat
 {
-	class CmdLogout : public CommandEx
+	class ReqLogout : public CommandEx
 	{
 		using base = CommandEx;
 	public:
-		CmdLogout(std::shared_ptr<Client> client,
-			ICmdReceiver* receiver);
-		~CmdLogout();
+		ReqLogout(std::shared_ptr<Client> client,
+			IReqReceiver* receiver);
+		~ReqLogout();
 
 		// Inherited via CommandEx
 		virtual void Execute() const override;
-		
 		static std::string Type();
 
 	private:

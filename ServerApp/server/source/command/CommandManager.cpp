@@ -1,24 +1,24 @@
 /*
 */
 
-#include "rapidjson/document.h"
 #include "rapidjson/writer.h"
 #include "rapidjson/stringbuffer.h"
 
 #include "CommandManager.h"
 #include "Client.h"
 
-#include "CmdLogin.h"
-#include "CmdLogout.h"
-#include "CmdError.h"
-#include "CmdCreateRoom.h"
-#include "CmdJoinRoom.h"
-#include "CmdLeaveRoom.h"
-#include "CmdMessage.h"
+#include "ReqLogin.h"
+#include "ReqLogout.h"
+#include "ReqCreateRoom.h"
+#include "ReqJoinRoom.h"
+#include "ReqLeaveRoom.h"
+#include "ReqMessage.h"
+#include "ResError.h"
+
 
 namespace PublicChat
 {
-	CommandManager::CommandManager(ICmdReceiver* pReveiver) :
+	CommandManager::CommandManager(IReqReceiver* pReveiver) :
 		m_pReceiver(pReveiver)
 	{
 	}
@@ -27,9 +27,9 @@ namespace PublicChat
 	{
 	}
 
-	void InitCmdLogin(
+	void InitReqLogin(
 		rapidjson::Document& doc,
-		std::unique_ptr<CmdLogin>& cmd)
+		std::unique_ptr<ReqLogin>& cmd)
 	{
 		static const char* members[] = { "name" };
 		std::string login = doc[members[0]].GetString();
@@ -37,23 +37,23 @@ namespace PublicChat
 		cmd->SetLogin(login);
 	}
 
-	void InitCmdJoinRoom(
+	void InitReqJoinRoom(
 		rapidjson::Document& doc,
-		std::unique_ptr<CmdJoinRoom>& cmd)
+		std::unique_ptr<ReqJoinRoom>& cmd)
 	{
 		// сохранение параметров команды
 	}
 
-	void InitCmdLeaveRoom(
+	void InitReqLeaveRoom(
 		rapidjson::Document& doc,
-		std::unique_ptr<CmdLeaveRoom>& cmd)
+		std::unique_ptr<ReqLeaveRoom>& cmd)
 	{
 		// сохранение параметров команды
 	}
 
-	void InitCmdMessage(
+	void InitReqMessage(
 		rapidjson::Document& doc,
-		std::unique_ptr<CmdMessage>& cmd)
+		std::unique_ptr<ReqMessage>& cmd)
 	{
 		// сохранение параметров команды
 	}
@@ -85,41 +85,41 @@ namespace PublicChat
 		rapidjson::Document& doc)
 	{
 		// 1 login
-		if (type.compare(CmdLogin::Type()) == 0)
+		if (type.compare(ReqLogin::Type()) == 0)
 		{
-			auto command = std::make_unique<CmdLogin>(client, m_pReceiver);
-			InitCmdLogin(doc, command);
+			auto command = std::make_unique<ReqLogin>(client, m_pReceiver);
+			InitReqLogin(doc, command);
 			return command;
 		}
 		// 2 logout
-		if (type.compare(CmdLogout::Type()) == 0)
+		if (type.compare(ReqLogout::Type()) == 0)
 		{
-			auto command = std::make_unique<CmdLogout>(client, m_pReceiver);
+			auto command = std::make_unique<ReqLogout>(client, m_pReceiver);
 			return command;
 		}
 		// 3 join to room
-		if (type.compare(CmdJoinRoom::Type()) == 0)
+		if (type.compare(ReqJoinRoom::Type()) == 0)
 		{
-			auto command = std::make_unique<CmdJoinRoom>(client, m_pReceiver);
-			InitCmdJoinRoom(doc, command);
+			auto command = std::make_unique<ReqJoinRoom>(client, m_pReceiver);
+			InitReqJoinRoom(doc, command);
 			return command;
 		}
 		// 5 leave room
-		if (type.compare(CmdLeaveRoom::Type()) == 0)
+		if (type.compare(ReqLeaveRoom::Type()) == 0)
 		{
-			auto command = std::make_unique<CmdLeaveRoom>(client, m_pReceiver);
-			InitCmdLeaveRoom(doc, command);
+			auto command = std::make_unique<ReqLeaveRoom>(client, m_pReceiver);
+			InitReqLeaveRoom(doc, command);
 			return command;
 		}
 		// 6 retranslate message
-		if (type.compare(CmdMessage::Type()) == 0)
+		if (type.compare(ReqMessage::Type()) == 0)
 		{
-			auto command = std::make_unique<CmdMessage>(client, m_pReceiver);
-			InitCmdMessage(doc, command);
+			auto command = std::make_unique<ReqMessage>(client, m_pReceiver);
+			InitReqMessage(doc, command);
 			return command;
 		}
 		// создать команду
-		return std::make_unique<CmdError>(client, "ERROR: can't parse command");
+		return std::make_unique<ResError>(client, "ERROR: can't parse command");
 	}
 
 }

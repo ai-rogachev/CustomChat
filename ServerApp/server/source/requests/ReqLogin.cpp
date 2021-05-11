@@ -1,37 +1,37 @@
-#include "CmdLogin.h"
-#include "CmdAcceptLogin.h"
+#include "ReqLogin.h"
+#include "ResAcceptLogin.h"
 
 namespace PublicChat
 {
-	std::string CmdLogin::m_type = "login";
+	std::string ReqLogin::m_type = "login";
 
-	CmdLogin::CmdLogin(std::shared_ptr<Client> client, 
-		ICmdReceiver* receiver) : 
+	ReqLogin::ReqLogin(std::shared_ptr<Client> client, 
+		IReqReceiver* receiver) : 
 		base(receiver),
 		m_client(client)
 	{
 	}
 
-	CmdLogin::~CmdLogin()
+	ReqLogin::~ReqLogin()
 	{
 	}
 
-	void CmdLogin::Execute() const
+	void ReqLogin::Execute() const
 	{
 		m_client->Login(m_login);
 		m_pReceiver->Login(m_client);
 
-		auto cmd = std::make_shared<CmdAcceptLogin>();
+		auto cmd = std::make_shared<ResAcceptLogin>();
 		auto response = cmd->ToJSON();
 
 		m_client->Send(response);
 	}
 
-	void CmdLogin::SetLogin(const std::string login)
+	void ReqLogin::SetLogin(const std::string login)
 	{
 		m_login = login;
 	}
-	std::string CmdLogin::Type()
+	std::string ReqLogin::Type()
 	{
 		return m_type;
 	}

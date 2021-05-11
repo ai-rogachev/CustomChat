@@ -7,7 +7,7 @@
 #include <memory>
 
 #include "Command.h"
-#include "ICmdReceiver.h"
+#include "IReqReceiver.h"
 
 namespace PublicChat
 {
@@ -16,9 +16,9 @@ namespace PublicChat
 	public:
 		using base = CommandEx;
 
-		CommandEx(ICmdReceiver* receiver);
+		CommandEx(IReqReceiver* receiver);
 		virtual ~CommandEx();
 	protected:
-		ICmdReceiver* m_pReceiver;
+		IReqReceiver* m_pReceiver;
 	};
 }

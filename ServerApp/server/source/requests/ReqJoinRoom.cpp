@@ -2,35 +2,35 @@
 
 #include <string>
 
-#include "CmdJoinRoom.h"
-#include "CmdResponse.h"
+#include "ReqJoinRoom.h"
+#include "ResResponse.h"
 #include "Room.h"
 
 namespace PublicChat
 {
-	std::string CmdJoinRoom::m_type = "join_room";
+	std::string ReqJoinRoom::m_type = "join_room";
 
-	CmdJoinRoom::CmdJoinRoom(const std::shared_ptr<Client>& client,
-		ICmdReceiver* receiver) :
+	ReqJoinRoom::ReqJoinRoom(const std::shared_ptr<Client>& client,
+		IReqReceiver* receiver) :
 		base(receiver)
 	{
 	}
 
-	CmdJoinRoom::~CmdJoinRoom()
+	ReqJoinRoom::~ReqJoinRoom()
 	{
 	}
 
-	std::string CmdJoinRoom::Type()
+	std::string ReqJoinRoom::Type()
 	{
 		return std::string();
 	}
 
-	void CmdJoinRoom::SetRoomId(const std::string& roomId)
+	void ReqJoinRoom::SetRoomId(const std::string& roomId)
 	{
 		m_roomId = roomId;
 	}
 
-	void CmdJoinRoom::Execute() const
+	void ReqJoinRoom::Execute() const
 	{
 		// проверить существует ли комната в которую
 		// пользователь хочет войти
@@ -44,7 +44,7 @@ namespace PublicChat
 
 		// отправить ошибку или сообщение 
 		// об успешном выполнении
-		auto cmd = std::make_shared<CmdResponse>();
+		auto cmd = std::make_shared<ResResponse>();
 		auto response = cmd->ToJSON();
 
 		m_client->Send(response);
