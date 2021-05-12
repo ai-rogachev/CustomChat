@@ -44,7 +44,7 @@ namespace PublicChat
 
 		// отправить ошибку или сообщение 
 		// об успешном выполнении
-		auto cmd = std::make_shared<ResResponse>();
+		auto cmd = std::make_shared<ResResponse>(m_type);
 		auto response = cmd->ToJSON();
 
 		m_client->Send(response);

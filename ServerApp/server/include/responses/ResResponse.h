@@ -7,7 +7,7 @@ namespace PublicChat
 	class ResResponse : public Command
 	{
 	public:
-		ResResponse();
+		ResResponse(const std::string& type);
 		~ResResponse();
 
 		void Execute() const;
@@ -15,5 +15,6 @@ namespace PublicChat
 
 	private:
 		static std::string m_type;
+		std::string m_resType;
 	};
 }

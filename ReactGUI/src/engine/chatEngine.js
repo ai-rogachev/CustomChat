@@ -56,4 +56,9 @@ export default class ChatEngine {
     static AddListener_OnError(onError) {
         ChatEngine.#onError.push(onError);
     }
+
+    static ClearListener() {
+        ChatEngine.#onMsg = [];
+        ChatEngine.#onError = [];
+    }
 }

@@ -9,11 +9,15 @@ namespace PublicChat
 
 	void PublicChat::Login(const std::shared_ptr<Client>& client)
 	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+
 		m_authClients.emplace_back(client);
 	}
 
 	void PublicChat::AcceptClient(ClientType&& client)
 	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+
 		auto newClient = std::make_shared<Client>(client);
 		m_onlineClients.emplace_back(newClient);
 
@@ -41,6 +45,8 @@ namespace PublicChat
 
 	Room* PublicChat::CreateRoom(const std::string& id)
 	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+
 		auto room = std::make_unique<Room>(id);
 		m_rooms.emplace(id, std::move(room));
 
@@ -49,6 +55,8 @@ namespace PublicChat
 
 	void PublicChat::RemoveRoom(const std::string& id)
 	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+
 		m_rooms.erase(id);
 	}
 
@@ -69,6 +77,8 @@ namespace PublicChat
 
 	void PublicChat::OnClosed(const std::shared_ptr<Client>& client)
 	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+
 		m_onlineClients.remove_if(
 			[&client](const client_type& item) {
 				return client.get() == item.get();
@@ -87,6 +97,8 @@ namespace PublicChat
 	}
 	void PublicChat::Logout(const std::shared_ptr<Client>& client)
 	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+
 		// получить id текущей комнаты 
 		std::string roomId = client->GetRoom();
 
@@ -95,7 +107,8 @@ namespace PublicChat
 		auto room = GetRoom(roomId);
 
 		// удалить пользователя из комнаты
-		room->Leave(client);
+		if (room != nullptr)
+			room->Leave(client);
 
 		m_authClients.remove_if(
 			[&client](const client_type& item) {

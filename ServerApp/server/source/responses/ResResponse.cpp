@@ -9,8 +9,9 @@ namespace PublicChat
 {
 	std::string ResResponse::m_type = "response";
 
-	ResResponse::ResResponse()
+	ResResponse::ResResponse(const std::string& type)
 	{
+		m_resType = type;
 	}
 
 	ResResponse::~ResResponse()
@@ -31,7 +32,7 @@ namespace PublicChat
 
 		doc.SetObject();
 
-		jsonVal.SetString(m_type.c_str(), allocator);
+		jsonVal.SetString(m_resType.c_str(), allocator);
 		doc.AddMember("type", jsonVal, allocator);
 
 		rapidjson::Writer<rapidjson::StringBuffer> writer(buffer);

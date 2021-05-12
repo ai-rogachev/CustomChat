@@ -1,10 +1,12 @@
 import React from "react";
+import { Redirect } from "react-router-dom";
 
 import { ChatView, ChatMessage } from "./chat.js";
 import Button from "./button.js";
 import Header from "./header.js";
 import Label from "./label.js";
 import TextBox from "./textbox.js";
+import ChatEngine from "../engine/chatEngine.js";
 
 function GetObjFromJson(jsonString) {
   return JSON.parse(jsonString);
@@ -14,6 +16,14 @@ function GetJsonFromObj(obj) {
   return JSON.stringify(obj);
 }
 
+class CmdLogout {
+  static type;
+
+  constructor() {
+    this.type = "logout";
+  }
+}
+
 // https://developer.mozilla.org/ru/docs/Web/Guide/HTML/Editable_content
 class PublicChat extends React.Component {
   constructor(props) {
@@ -21,11 +31,16 @@ class PublicChat extends React.Component {
     this.handleInputMessage = this.handleInputMessage.bind(this);
     this.hanldePressEnter = this.hanldePressEnter.bind(this); 
 
+    ChatEngine.ClearListener();
+    ChatEngine.AddListener_OnMsg((response) => this.handleOnReceive(response));
+    ChatEngine.AddListener_OnError((response) => this.handleOnError(response));
+
     this.state = {
       inputMessage: "\n",
       inputRoom: "",
       allMessages: [],
       newMsg: new ChatMessage("me", "test message"),
+      isLogout : false,
     };
   }
 
@@ -40,6 +55,14 @@ class PublicChat extends React.Component {
         inputMessage : ""
       });
     }
+  }
+
+  //-------------------------------------------------------
+  // ошибка 
+  handleOnError(error) {
+    // обработка ошибки
+    
+    this.handleResLogout();
   }
 
   //-------------------------------------------------------
@@ -64,7 +87,13 @@ class PublicChat extends React.Component {
   //-------------------------------------------------------
   // Получить сообщение и
   // отобращить его в общем чате
-  handleReceiveText(event) {
+  handleOnReceive(response) {
+    this.executeResponse(response);
+  }
+
+  //-------------------------------------------------------
+  // обработчик ответа сервера - получено сообщение от пользователя
+  handleResMessage(event) {
     console.log(`[message] Данные получены с сервера: ${event.data}`);
 
     // получить объект из json строки
@@ -82,6 +111,7 @@ class PublicChat extends React.Component {
   }
 
   //-------------------------------------------------------
+  // обработчик - ввод сообщения для отправки
   handleInputMessage(message) {
     this.setState({
       inputMessage: message,
@@ -89,6 +119,8 @@ class PublicChat extends React.Component {
     });
   }
 
+  //-------------------------------------------------------
+  // обработчик - ввод номера комнаты в поле
   handleInputRoom(event) {
     console.log("Input room " + event.target.value);
     this.setState({
@@ -99,26 +131,76 @@ class PublicChat extends React.Component {
   //-------------------------------------------------------
   // Присоединиться к комнате или
   // создать новую комнату
-  handleJoinToRoom() {
+  handleJoinToRoom(cmd) {
     console.log("handleJoinToRoom");
   }
 
   //-------------------------------------------------------
   // Покинуть комнату
-  handleLeaveRoom() {
+  handleLeaveRoom(cmd) {
     console.log("handleLeaveRoom");
   }
 
   //-------------------------------------------------------
   // выйти из приложения
   handleLogout() {
-    // как-то надо вернуться на страницу
-    // входа в приложение
+    let cmd = new CmdLogout();
+    let json = GetJsonFromObj(cmd);
+
+    console.log(json);
+
+    ChatEngine.Send(json);
+  }
+
+  //-------------------------------------------------------
+  // обработчик ответа сервера - выйти из приложения
+  handleResLogout() {
+    this.setState({
+      isLogout : true
+    });
+  }
+
+  //-------------------------------------------------------
+  // обработка ответа сервера
+  executeResponse(response)
+  {
+    console.log(response);
+
+    let cmd = GetObjFromJson(response);
+    if (cmd.type === "error")
+    {
+      alert("ОШИБКА: " + cmd.text);
+    }
+    else if (cmd.type === "logout")
+    {
+      this.handleResLogout();
+    }
+    else if (cmd.type === "message")
+    {
+      this.handleResMessage(cmd);
+    }
+    else if (cmd.type === "create_room")
+    {
+    }
+    else if (cmd.type === "leave_room")
+    {
+    }
   }
 
   //-------------------------------------------------------
   render() {
     const inputMessage = this.state.inputMessage;
+    // Переход в окно чата
+    if (this.state.isLogout) {
+      return (
+        <Redirect
+          to={{
+            pathname: "./",
+            state: { user: this.state.user },
+          }}
+        />
+      );
+    }
     return (
       <div className="public-chat">
         <div>

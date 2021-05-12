@@ -14,11 +14,11 @@ function GetJsonFromObj(obj) {
   return JSON.stringify(obj);
 }
 class CmdLogin {
-  login;
+  name;
   static type;
 
   constructor(log) {
-    this.login = log;
+    this.name = log;
     this.type = "login";
   }
 }
