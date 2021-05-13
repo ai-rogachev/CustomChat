@@ -19,6 +19,8 @@ namespace PublicChat
 		std::list<std::string> GetParticipants();
 		bool IsClientInRoom(const std::string& name);
 
+		bool IsEmpty();
+
 		/// <summary>
 		/// Отправить всем участникам группы
 		/// </summary>

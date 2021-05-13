@@ -1,10 +1,15 @@
 #include "ReqLeaveRoom.h"
+#include "ResResponse.h"
+#include "ResError.h"
 
 namespace PublicChat
 {
-    ReqLeaveRoom::ReqLeaveRoom(std::shared_ptr<Client> client,
+    std::string ReqLeaveRoom::m_type = "leave_room";
+
+    ReqLeaveRoom::ReqLeaveRoom(const std::shared_ptr<Client>& client,
         IReqReceiver* receiver) :
-        base(receiver)
+        base(receiver),
+        m_client(client)
     {
     }
 
@@ -14,10 +19,37 @@ namespace PublicChat
 
     void ReqLeaveRoom::Execute() const
     {
+        // получить id комнаты в которой находится сейчас клиент
+        auto roomId = m_client->GetRoom();
+
+        // получить комнату по id
+        auto room = m_pReceiver->GetRoom(roomId);
+        if (room == nullptr)
+        {
+            auto res = std::make_unique<ResError>(m_client,
+                "ERROR: Leaved room not find.");
+            auto response = res->ToJSON();
+
+            m_client->Send(response);
+            return;
+        }
+
+        // выйти из комнаты
+        room->Leave(m_client);
+
+        // удалить комнату если она пуста
+        if (room->IsEmpty())
+            m_pReceiver->RemoveRoom(roomId);
+
+        // отправить ответ
+        auto cmd = std::make_shared<ResResponse>(m_type);
+        auto response = cmd->ToJSON();
+
+        m_client->Send(response);
     }
 
     std::string ReqLeaveRoom::Type()
     {
-        return std::string();
+        return m_type;
     }
 }

@@ -1,10 +1,13 @@
 #include <iostream>
-#include "..\include\Client.h"
+#include "Client.h"
 
 namespace PublicChat
 {
 	Client::Client(ClientType& client) : 
-		m_srvClient(client)
+		m_srvClient(client),
+		m_bAuthorization(false),
+		m_name(""),
+		m_curRoom("")
 	{
 	}
 
@@ -52,19 +55,11 @@ namespace PublicChat
 
 	void Client::SetRoom(const std::string& id)
 	{
+		m_curRoom = id;
 	}
 
 	std::string Client::GetRoom()
 	{
-		return std::string();
+		return m_curRoom;
 	}
-
-	void Client::OnReceive(const std::string& msg)
-	{
-	}
-
-	void Client::OnClose()
-	{
-	}
-
 }

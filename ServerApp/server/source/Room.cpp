@@ -2,14 +2,21 @@
 
 namespace PublicChat
 {
-	Room::Room(const std::string& id)
+	Room::Room(const std::string& id) :
+		m_id(id)
 	{
 	}
 
 	void Room::Join(std::shared_ptr<Client> client)
 	{
 		std::lock_guard<std::mutex> lock(m_mutex);
+		
+		auto exClient = std::find(m_clients.begin(), m_clients.end(), client);
+		if (exClient != m_clients.end())
+			return;
+
 		m_clients.push_back(client);
+		client->SetRoom(m_id);
 	}
 
 	void Room::Leave(std::shared_ptr<Client> client)
@@ -33,6 +40,11 @@ namespace PublicChat
 	bool Room::IsClientInRoom(const std::string& name)
 	{
 		return false;
+	}
+
+	bool Room::IsEmpty()
+	{
+		return m_clients.empty();
 	}
 
 	void Room::Deliver(std::shared_ptr<std::string> msg)

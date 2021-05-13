@@ -41,14 +41,11 @@ namespace PublicChat
 		rapidjson::Document& doc,
 		std::unique_ptr<ReqJoinRoom>& cmd)
 	{
-		// сохранение параметров команды
-	}
+		static const char* members[] = { "roomId" };
+		std::string roomId = doc[members[0]].GetString();
 
-	void InitReqLeaveRoom(
-		rapidjson::Document& doc,
-		std::unique_ptr<ReqLeaveRoom>& cmd)
-	{
-		// сохранение параметров команды
+		cmd->SetRoomId(roomId);
+
 	}
 
 	void InitReqMessage(
@@ -108,7 +105,6 @@ namespace PublicChat
 		if (type.compare(ReqLeaveRoom::Type()) == 0)
 		{
 			auto command = std::make_unique<ReqLeaveRoom>(client, m_pReceiver);
-			InitReqLeaveRoom(doc, command);
 			return command;
 		}
 		// 6 retranslate message

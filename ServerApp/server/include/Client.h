@@ -28,10 +28,6 @@ namespace PublicChat
 		std::string GetRoom();
 
 	private:
-		void OnReceive(const std::string& msg);
-		void OnClose();
-
-	private:
 		ClientType m_srvClient;
 		bool m_bAuthorization;
 		std::string m_name;

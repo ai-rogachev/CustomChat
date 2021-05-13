@@ -8,14 +8,18 @@ namespace PublicChat
 	{
 		using base = CommandEx;
 	public:
-		ReqLeaveRoom(std::shared_ptr<Client> client,
+		ReqLeaveRoom(const std::shared_ptr<Client>& client,
 			IReqReceiver* receiver);
 		~ReqLeaveRoom();
 
 		// Inherited via CommandEx
 		virtual void Execute() const override;
-
 		static std::string Type();
+
+	private:
+		std::shared_ptr<Client> m_client;
+		static std::string m_type;
+
 	};
 
 }

@@ -7,7 +7,8 @@ namespace PublicChat
 	class ReqJoinRoom : public CommandEx
 	{
 	public:
-		ReqJoinRoom(const std::shared_ptr<Client>& client, IReqReceiver* receiver);
+		ReqJoinRoom(const std::shared_ptr<Client>& client,
+			IReqReceiver* receiver);
 		~ReqJoinRoom();
 
 		// Inherited via CommandEx

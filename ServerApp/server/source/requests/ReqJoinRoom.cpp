@@ -12,7 +12,8 @@ namespace PublicChat
 
 	ReqJoinRoom::ReqJoinRoom(const std::shared_ptr<Client>& client,
 		IReqReceiver* receiver) :
-		base(receiver)
+		base(receiver),
+		m_client(client)
 	{
 	}
 
@@ -22,7 +23,7 @@ namespace PublicChat
 
 	std::string ReqJoinRoom::Type()
 	{
-		return std::string();
+		return m_type;
 	}
 
 	void ReqJoinRoom::SetRoomId(const std::string& roomId)

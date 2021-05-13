@@ -18,6 +18,15 @@ export default class ChatEngine {
             ChatEngine.OnMessage(event);
         };
         this.socket.onerror = ChatEngine.onError;
+        this.socket.onclose = function(event) {
+            if (event.wasClean) {
+                alert(`[close] Соединение закрыто чисто, код=${event.code} причина=${event.reason}`);
+              } else {
+                // например, сервер убил процесс или сеть недоступна
+                // обычно в этом случае event.code 1006
+                alert('[close] Соединение прервано');
+              }
+        };
     }
 
     static Init() {
@@ -34,7 +43,7 @@ export default class ChatEngine {
 
     static onError(error) {
         for (let index = 0; index < ChatEngine.#onError.length; index++) {
-            const callback = ChatEngine.#onMsg[index];
+            const callback = ChatEngine.#onError[index];
             callback(error);
         }
     }
