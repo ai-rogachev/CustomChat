@@ -42,16 +42,6 @@ class ReqLeaveRoom {
   }
 };
 
-class ReqMessage {
-  static type;
-  msg
-
-  constructor(msg) {
-    this.type = "message";
-    this.msg = msg;
-  }
-}
-
 // https://developer.mozilla.org/ru/docs/Web/Guide/HTML/Editable_content
 class PublicChat extends React.Component {
   constructor(props) {
@@ -70,6 +60,7 @@ class PublicChat extends React.Component {
       allMessages: [],
       newMsg: new ChatMessage("me", "test message"),
       isLogout : false,
+      username : ""
     };
   }
 
@@ -112,15 +103,16 @@ class PublicChat extends React.Component {
   // Обработчик КНОПКИ - Отправить сообщение в комнату
   handleSendText() {
 
-    let request = new ReqMessage(this.state.newMsg);
-    this.sendRequest(request);
+    // надо потом заменить "you" на имя пользователя
+    this.sendRequest(this.state.newMsg);
 
     // Показать в общем окне
     let list = this.state.allMessages;
     list.push(this.state.newMsg);
 
     this.setState({
-      allMessages: list,
+      allMessages : list,
+      inputMessage : ""
     });
   }
 
@@ -135,7 +127,7 @@ class PublicChat extends React.Component {
   handleInputMessage(message) {
     this.setState({
       inputMessage: message,
-      newMsg: new ChatMessage("me", message),
+      newMsg: new ChatMessage(this.state.username, message),
     });
   }
 
@@ -179,14 +171,12 @@ class PublicChat extends React.Component {
   //-------------------------------------------------------
   // Обработчик ОТВЕТА сервера - войти в комнату
   handleResJoinToRoom(cmd) {
-    alert("Join to room " + this.state.inputRoom);
     this.setLableChatHeader();
   }
 
   //-------------------------------------------------------
   // обработчик ОТВЕТА сервера - выйти в комнату
   handleResLeaveRoom(cmd) {
-    alert("Leave room " + this.state.inputRoom);
     this.setState(
       {inputRoom : ""}
     );
@@ -196,16 +186,16 @@ class PublicChat extends React.Component {
   //-------------------------------------------------------
   // Обработчик ОТВЕТА - ответ сервера - получено сообщение от пользователя 
   handleResMessage(cmd) {
-    console.log(`[message] Данные получены с сервера: ${cmd}`);
+    // не показывать свои сообщения
+    if (cmd.sender.uid === this.state.username)
+      return;
 
-    // получить объект из json строки
-    let chatMsg = GetObjFromJson(cmd);
-    chatMsg.received = true;
-    chatMsg.id = ++ChatMessage.lastId;
+    cmd.received = true;
+    cmd.id = ++ChatMessage.lastId;
 
     // добавить в общий список
     let list = this.state.allMessages;
-    list.push(chatMsg);
+    list.push(cmd);
 
     this.setState({
       allMessages: list,
@@ -216,8 +206,6 @@ class PublicChat extends React.Component {
   // Обработчик СЕТИ - обработка ответа сервера
   executeResponse(response)
   {
-    console.log(response);
-
     let cmd = GetObjFromJson(response);
     if (cmd.type === "error")
     {
@@ -255,16 +243,20 @@ class PublicChat extends React.Component {
   render() {
     const inputMessage = this.state.inputMessage;
     // Переход в окно чата
-    if (this.state.isLogout) {
+    if (this.state.isLogout ||
+      !this.props.location.state) {
       return (
         <Redirect
           to={{
-            pathname: "./",
-            state: { user: this.state.user },
+            pathname: "./"
           }}
         />
       );
     }
+
+    // Warning !!!
+    this.state.username = this.props.location.state.username;
+
     return (
       <div className="public-chat">
         <div>
@@ -273,6 +265,7 @@ class PublicChat extends React.Component {
         <div id="main">
           <div className="user-input-area">
             <div className="reg-name">
+              <Label value={"Hi " + this.state.username} />
               <Label value="Enter room id:" />
               <input value={this.state.inputRoom} onChange = {(event) => this.handleInputRoom(event)} type="text" />
               <Button value="Join" onClick={() => this.handleJoinToRoom()} />

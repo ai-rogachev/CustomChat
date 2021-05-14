@@ -25,7 +25,7 @@ namespace PublicChat
 		/// Отправить всем участникам группы
 		/// </summary>
 		/// <param name="msg"></param>
-		void Deliver(std::shared_ptr<std::string> msg);
+		void Deliver(const std::string& msg);
 
 		std::string GetId();
 

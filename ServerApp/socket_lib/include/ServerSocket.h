@@ -41,7 +41,7 @@ namespace Sockets
 			/// Send message to the client.
 			/// </summary>
 			/// <param name="message"></param>
-			virtual void SendMessage(const std::string& message) = 0;
+			virtual void SendResponse(const std::string& message) = 0;
 			virtual void Start(
 				OnReceived onReceived,
 				OnClosed onClose

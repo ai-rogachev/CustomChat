@@ -43,15 +43,11 @@ class Login extends React.Component {
     let cmd = new CmdLogin(this.state.username);
     let json = GetJsonFromObj(cmd);
 
-    console.log(json);
-
     ChatEngine.Send(json);
   };
 
   // обработка ответа сервера
   handleOnReceive (response) {
-    console.log(response);
-
     let cmd = GetObjFromJson(response);
     if (cmd.type === "error")
     {
@@ -79,7 +75,7 @@ class Login extends React.Component {
         <Redirect
           to={{
             pathname: "./chat",
-            state: { user: this.state.user },
+            state: { username: this.state.username },
           }}
         />
       );

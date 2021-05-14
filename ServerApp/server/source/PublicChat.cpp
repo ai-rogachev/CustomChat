@@ -23,12 +23,12 @@ namespace PublicChat
 
 		std::weak_ptr<Client> clientWeak(newClient);
 
-		auto onReceived = [newClient, this](const std::string msg)
+		auto onReceived = [newClient, this](const std::string& msg)
 		{
 			//auto client = clientWeak.lock();
 			//if (!client)
 			//	return;
-			auto message = std::make_shared<std::string>(msg);
+			auto message = std::make_shared<std::string>(std::string(msg));
 			this->OnReceiveRequest(newClient, message);
 		};
 
@@ -60,6 +60,8 @@ namespace PublicChat
 	{
 		if (m_rooms.find(id) == m_rooms.end())
 			return nullptr;
+		if (m_rooms[id] == nullptr)
+			return nullptr;
 
 		return m_rooms[id].get();
 	}
@@ -73,6 +75,12 @@ namespace PublicChat
 
 	void PublicChat::OnClosed(const std::shared_ptr<Client>& client)
 	{
+		std::string roomId = client->GetRoom();
+		auto room = GetRoom(roomId);
+
+		if (room != nullptr)
+			room->Leave(client);
+
 		m_onlineClients.remove_if(
 			[&client](const client_type& item) {
 				return client.get() == item.get();
@@ -84,10 +92,6 @@ namespace PublicChat
 				return client.get() == item.get();
 			}
 		);
-		
-		std::string roomId = client->GetRoom();
-		if (!roomId.empty())
-			m_rooms[roomId]->Leave(client);
 	}
 	void PublicChat::Logout(const std::shared_ptr<Client>& client)
 	{

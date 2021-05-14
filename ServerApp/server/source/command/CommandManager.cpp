@@ -52,7 +52,12 @@ namespace PublicChat
 		rapidjson::Document& doc,
 		std::unique_ptr<ReqMessage>& cmd)
 	{
-		// сохранение параметров команды
+		rapidjson::StringBuffer buffer;
+		rapidjson::Writer<rapidjson::StringBuffer> writer(buffer);
+		doc.Accept(writer);
+
+		std::string request = buffer.GetString();
+		cmd->SetMessage(request);
 	}
 
 	void CommandManager::ExecuteRequest(
@@ -67,12 +72,15 @@ namespace PublicChat
 		const std::shared_ptr<Client>& client,
 		std::shared_ptr<std::string> request)
 	{
+		std::string type;
 		rapidjson::Document doc;
 		doc.Parse(request->c_str());
 
-		static const char* members[] = { "type" };
-		std::string type = doc[members[0]].GetString();
-		
+		if (!request->empty())
+		{
+			static const char* members[] = { "type" };
+			type = doc[members[0]].GetString();
+		}
 		return GetCommand(type, client, doc);
 	}
 

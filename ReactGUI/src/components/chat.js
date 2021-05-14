@@ -2,13 +2,15 @@ import React from "react";
 
 export class ChatMessage {
   static lastId = 0;
-
+  
+  type
   sender;
   data;
   received;
   id;
 
   constructor(uid, text) {
+    this.type = "message"
     this.sender = new ChatUser(uid);
     this.data = new ChatData(text);
     this.received = false;

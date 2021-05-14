@@ -17,7 +17,7 @@ namespace PublicChat
 			return;
 
 		std::cout << "send message - " << msg << std::endl;
-		m_srvClient->SendMessage(msg);
+		m_srvClient->SendResponse(msg);
 	}
 
 	void Client::Close()

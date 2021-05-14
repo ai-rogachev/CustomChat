@@ -66,15 +66,13 @@ namespace Sockets
 			);
 		}
 
-		virtual void SendMessageA(const std::string& message)
+		virtual void SendResponse(const std::string& message)
 		{
 			if (!m_ws.is_open())
 			{
 				m_onClose();
 				return;
 			}
-				
-			m_buffer.clear();
 
 			m_sendString.clear();
 			m_sendString = message;
@@ -156,7 +154,21 @@ namespace Sockets
 				fail(ec, "read");
 
 			// Call OnReceived from client side
-			m_onReceived(beast::buffers_to_string(m_buffer.data()));
+			std::string msg;
+			msg = beast::buffers_to_string(m_buffer.data());
+			m_onReceived(msg);
+
+			// Clear the buffer
+			m_buffer.consume(m_buffer.size());
+
+			// Read another message
+			m_ws.async_read(
+				m_buffer,
+				beast::bind_front_handler(
+					&ServerClientImpl::OnRead,
+					shared_from_this()
+				)
+			);
 		}
 
 		void OnWrite(
@@ -168,9 +180,13 @@ namespace Sockets
 			if (ec)
 				return fail(ec, "write");
 
-			m_buffer.consume(m_buffer.size());
-
-			DoRead();
+			//m_ws.async_write(
+			//	m_sendBuffer,
+			//	beast::bind_front_handler(
+			//		&ServerClientImpl::OnWrite,
+			//		shared_from_this()
+			//	)
+			//);
 		}
 	};
 
@@ -284,7 +300,7 @@ namespace Sockets
 	bool ServerSocket::Listen(OnAcceptClient onAcceptClient)
 	{
 		auto const address = net::ip::make_address("127.0.0.1");
-		auto const threads = 3; //std::max<int>(1, std::atoi(argv[3]));
+		auto const threads = 1; //std::max<int>(1, std::atoi(argv[3]));
 
 		m_impl->m_ioc = std::make_shared<net::io_context>(threads);
 		// Create and launch a listening port
