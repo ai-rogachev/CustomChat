@@ -56,7 +56,7 @@ namespace Sockets
 		/// </summary>
 		/// <param name="port">Port number.</param>
 		/// <returns></returns>
-		bool Bing(uint16_t port = 0);
+		bool Bing(const std::string& address, uint16_t port = 0);
 		bool Listen(OnAcceptClient onAcceptClient);
 
 	private:

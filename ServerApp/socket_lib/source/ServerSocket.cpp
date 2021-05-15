@@ -282,6 +282,7 @@ namespace Sockets
 	{
 		std::shared_ptr<Listener> m_listener;
 		uint16_t m_port;
+		std::string m_ip;
 		// The io_context is required for all I/O
 		std::shared_ptr<net::io_context> m_ioc;
 	};
@@ -291,15 +292,16 @@ namespace Sockets
 	{
 	}
 
-	bool ServerSocket::Bing(uint16_t port)
+	bool ServerSocket::Bing(const std::string& address, uint16_t port)
 	{
+		m_impl->m_ip = address;
 		m_impl->m_port = port;
 		return true;
 	}
 
 	bool ServerSocket::Listen(OnAcceptClient onAcceptClient)
 	{
-		auto const address = net::ip::make_address("127.0.0.1");
+		auto const address = net::ip::make_address(m_impl->m_ip);
 		auto const threads = 1; //std::max<int>(1, std::atoi(argv[3]));
 
 		m_impl->m_ioc = std::make_shared<net::io_context>(threads);

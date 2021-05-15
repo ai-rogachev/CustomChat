@@ -8,7 +8,7 @@ export default class ChatEngine {
 
     constructor() {
         // Установка соединения через websocket
-        this.socket = new WebSocket("ws://localhost:8765");
+        this.socket = new WebSocket("ws://188.243.16.111:8080");
 
         this.socket.onopen = function(e) {
             console.log("[open] Соединение 1 установлено");

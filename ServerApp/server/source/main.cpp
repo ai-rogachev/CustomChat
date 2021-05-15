@@ -11,6 +11,7 @@ namespace
 
 	// Номер TCP порта по которому будут подключаться клиенты
 	uint16_t port = 8765;
+	std::string ip;
 
 	// Остановить сервер
 	bool shutDown = false;
@@ -27,15 +28,16 @@ namespace
 
 	bool CheckArguments(int argc, char* argv[])
 	{
-		if (argc < 2)
+		if (argc < 3)
 		{
 			std::cerr <<
-				"Usage: public-chat-server <port>\n" <<
+				"Usage: public-chat-server <ip-address> <port>\n" <<
 				"Example:\n" <<
-				"    websocket-server-async 8765\n";
+				"    websocket-server-async 127.0.0.1 8765\n";
 			return false;
 		}
-		port = static_cast<uint16_t>(std::atoi(argv[1]));
+		ip = argv[1];
+		port = static_cast<uint16_t>(std::atoi(argv[2]));
 
 		return true;
 	}
@@ -46,7 +48,7 @@ namespace
 			return EXIT_FAILURE;
 
 		Sockets::ServerSocket server;
-		if (!server.Bing(port))
+		if (!server.Bing(ip, port))
 			return EXIT_FAILURE;
 
 		server.Listen(OnAcceptClient);
