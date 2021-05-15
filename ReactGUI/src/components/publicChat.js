@@ -52,6 +52,7 @@ class PublicChat extends React.Component {
     ChatEngine.ClearListener();
     ChatEngine.AddListener_OnMsg((response) => this.handleOnReceive(response));
     ChatEngine.AddListener_OnError((response) => this.handleOnError(response));
+    ChatEngine.AddListener_OnClose( () => this.handleOnClose());
 
     this.state = {
       inputMessage: "\n",
@@ -60,7 +61,9 @@ class PublicChat extends React.Component {
       allMessages: [],
       newMsg: new ChatMessage("me", "test message"),
       isLogout : false,
-      username : ""
+      username : "",
+      connectionClosed : false,
+      disabledInput : true
     };
   }
 
@@ -97,6 +100,14 @@ class PublicChat extends React.Component {
   handleOnError(error) {
     // обработка ошибки
     //this.handleResLogout();
+  }
+
+  //-------------------------------------------------------
+  // Обработчик СЕТИ - соединение закрыто сервером
+  handleOnClose() {
+    this.setState({
+      connectionClosed : true
+    });
   }
 
   //-------------------------------------------------------
@@ -172,14 +183,24 @@ class PublicChat extends React.Component {
   // Обработчик ОТВЕТА сервера - войти в комнату
   handleResJoinToRoom(cmd) {
     this.setLableChatHeader();
+    this.setState({
+      disabledInput : false,
+    });
   }
 
   //-------------------------------------------------------
   // обработчик ОТВЕТА сервера - выйти в комнату
   handleResLeaveRoom(cmd) {
-    this.setState(
-      {inputRoom : ""}
-    );
+    let list = this.state.allMessages;
+    while (list.length > 0) {
+      list.pop();
+    }
+
+    this.setState({
+      inputRoom : "",
+      disabledInput : true,
+      allMessages : list
+    });
     this.setDefaultLableChatHeader();
   }
 
@@ -243,7 +264,8 @@ class PublicChat extends React.Component {
   render() {
     const inputMessage = this.state.inputMessage;
     // Переход в окно чата
-    if (this.state.isLogout ||
+    if (this.state.isLogout || 
+      this.state.connectionClosed ||
       !this.props.location.state) {
       return (
         <Redirect
@@ -267,7 +289,11 @@ class PublicChat extends React.Component {
             <div className="reg-name">
               <Label value={"Hi " + this.state.username} />
               <Label value="Enter room id:" />
-              <input value={this.state.inputRoom} onChange = {(event) => this.handleInputRoom(event)} type="text" />
+              <input 
+                value={this.state.inputRoom} 
+                onChange = {(event) => this.handleInputRoom(event)} 
+                type="text" 
+              />
               <Button value="Join" onClick={() => this.handleJoinToRoom()} />
               <Button value="Leave" onClick={() => this.handleLeaveRoom()} />
               <Label value="Manual: For start to chat enter the room id." />
@@ -284,8 +310,12 @@ class PublicChat extends React.Component {
                 inValue={inputMessage}
                 onTextChange={this.handleInputMessage}
                 onKeyDown = {(event) => this.hanldePressEnter(event)}
+                disabledInput = {this.state.disabledInput}
               />
-              <Button value="Send" onClick={() => this.handleSendText()} />
+              <Button value="Send" 
+                onClick={() => this.handleSendText()} 
+                disabledInput = {this.state.disabledInput}
+              />
             </div>
           </div>
         </div>

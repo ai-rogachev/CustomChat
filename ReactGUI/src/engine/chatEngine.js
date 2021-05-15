@@ -2,6 +2,7 @@
 export default class ChatEngine {
     static #onMsg = [];
     static #onError = [];
+    static #onClose = [];
     static #self;
     static socket;
 
@@ -14,19 +15,10 @@ export default class ChatEngine {
         };
         this.socket.onmessage = event => {
             console.debug("WebSocket message received:", event);
-            
             ChatEngine.OnMessage(event);
         };
         this.socket.onerror = ChatEngine.onError;
-        this.socket.onclose = function(event) {
-            if (event.wasClean) {
-                alert(`[close] Соединение закрыто чисто, код=${event.code} причина=${event.reason}`);
-              } else {
-                // например, сервер убил процесс или сеть недоступна
-                // обычно в этом случае event.code 1006
-                alert('[close] Соединение прервано');
-              }
-        };
+        this.socket.onclose = ChatEngine.onClose;
     }
 
     static Init() {
@@ -48,6 +40,19 @@ export default class ChatEngine {
         }
     }
 
+    static onClose(event) {
+        if (event.wasClean) {
+            console.log(`[close] Соединение закрыто чисто, код=${event.code} причина=${event.reason}`);
+          } else {
+            // например, сервер убил процесс или сеть недоступна
+            // обычно в этом случае event.code 1006
+            for (let index = 0; index < ChatEngine.#onClose.length; index++) {
+                const callback = ChatEngine.#onClose[index];
+                callback();
+            }
+        }
+    }
+
     // отправить сообщение на сервер
     static Send(msg) {
         console.log(msg);
@@ -62,6 +67,11 @@ export default class ChatEngine {
     // добавить подпищика на получение сообщений
     static AddListener_OnError(onError) {
         ChatEngine.#onError.push(onError);
+    }
+
+    // добавить подпищика на закрытие соединения
+    static AddListener_OnClose(onClose) {
+        ChatEngine.#onClose.push(onClose);
     }
 
     static ClearListener() {

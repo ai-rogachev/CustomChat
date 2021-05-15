@@ -5,6 +5,7 @@ export default class TextBox extends React.Component {
     super(props);
     this.handleChange = this.handleChange.bind(this);
     this.handlePress = this.handlePress.bind(this);
+    this.disabledInput = props.disabledInput;
   }
 
   handleChange(event) {
@@ -17,6 +18,7 @@ export default class TextBox extends React.Component {
 
   render() {
     const inValue = this.props.inValue;
+    const disable = this.props.disabledInput;
     return (
       <textarea
         name="text"
@@ -24,6 +26,7 @@ export default class TextBox extends React.Component {
         value={inValue}
         onChange={this.handleChange}
         onKeyDown={this.handlePress}
+        disabled= {(disable) ? "disabled" : ""}
       ></textarea>
     );
   }

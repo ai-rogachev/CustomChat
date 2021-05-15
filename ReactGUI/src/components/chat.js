@@ -35,19 +35,22 @@ export class ChatUser {
 }
 
 export class ChatView extends React.Component {
+  id;
+  messageText;
+  uid;
+  groupMessage;
+
   constructor(props) {
     super(props);
 
-    this.state = {
-      id: "", // получатель
-      messageText: null, // текст сообщения
-
-      user: {
-        // все сообщения в чате
-        uid: "me",
-        groupMessage: props.allMessages,
-      }, // пользователи чата
-    };
+     // получатель
+    this.id = "";
+    // текст сообщения
+    this.messageText = null; 
+    // все сообщения в чате
+    this.uid = "me";
+    // все сообщения в чате
+    this.groupMessage = props.allMessages;
   }
 
   render() {
@@ -55,7 +58,7 @@ export class ChatView extends React.Component {
       <div className="chatWindow">
         <ul className="chat" id="chatList">
           {" "}
-          {this.state.user.groupMessage.map((data) => (
+          {this.groupMessage.map((data) => (
             <div key={data.id}>
               {data.received === false ? (
                 <li className="self">
