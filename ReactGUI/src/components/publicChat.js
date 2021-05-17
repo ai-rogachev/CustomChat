@@ -294,8 +294,8 @@ class PublicChat extends React.Component {
                 onChange = {(event) => this.handleInputRoom(event)} 
                 type="text" 
               />
-              <Button value="Join" onClick={() => this.handleJoinToRoom()} />
-              <Button value="Leave" onClick={() => this.handleLeaveRoom()} />
+              <Button value="Join" onClick={() => this.handleJoinToRoom()} disabledInput={!this.state.disabledInput}/>
+              <Button value="Leave" onClick={() => this.handleLeaveRoom()} disabledInput={this.state.disabledInput}/>
               <Label value="Manual: For start to chat enter the room id." />
             </div>
           </div>
