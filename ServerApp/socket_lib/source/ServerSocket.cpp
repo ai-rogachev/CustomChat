@@ -33,10 +33,8 @@ namespace Sockets
 		Sockets::ServerSocket::OnClosed m_onClose;
 
 		websocket::stream<beast::tcp_stream> m_ws;
+		std::vector<boost::shared_ptr<std::string const>> m_queue;
 		beast::flat_buffer m_buffer;
-		boost::asio::const_buffer m_sendBuffer;
-
-		std::string m_sendString;
 
 	public:
 		explicit ServerClientImpl(tcp::socket&& socket)
@@ -74,17 +72,17 @@ namespace Sockets
 				return;
 			}
 
-			m_sendString.clear();
-			m_sendString = message;
+			// Put the message in a shared pointer so 
+			// we can re-use it for each client
+			auto const ss = boost::make_shared<std::string const>
+				(std::move(message));
 
-			m_sendBuffer = net::buffer(m_sendString);
-
-			m_ws.text(m_ws.got_text());
-			m_ws.async_write(
-				m_sendBuffer,
+			net::post(
+				m_ws.get_executor(),
 				beast::bind_front_handler(
-					&ServerClientImpl::OnWrite,
-					shared_from_this()
+					&ServerClientImpl::OnSend,
+					shared_from_this(),
+					ss
 				)
 			);
 		}
@@ -171,22 +169,43 @@ namespace Sockets
 			);
 		}
 
+		void OnSend(boost::shared_ptr<std::string const> const& ss)
+		{
+			// Always add to queue
+			m_queue.push_back(ss);
+
+			// Are we already writing?
+			if (m_queue.size() > 1)
+				return;
+
+			// We are not currently writing, so send this immediately
+			m_ws.async_write(
+				net::buffer(*m_queue.front()),
+				beast::bind_front_handler(
+					&ServerClientImpl::OnWrite,
+					shared_from_this()));
+		}
+
 		void OnWrite(
 			beast::error_code ec,
 			std::size_t bytes_transferred)
 		{
 			boost::ignore_unused(bytes_transferred);
 
+			// Handle the error, if any
 			if (ec)
 				return fail(ec, "write");
 
-			//m_ws.async_write(
-			//	m_sendBuffer,
-			//	beast::bind_front_handler(
-			//		&ServerClientImpl::OnWrite,
-			//		shared_from_this()
-			//	)
-			//);
+			// Remove the string from the queue
+			m_queue.erase(m_queue.begin());
+
+			// Send the next message if any
+			if (!m_queue.empty())
+				m_ws.async_write(
+					net::buffer(*m_queue.front()),
+					beast::bind_front_handler(
+						&ServerClientImpl::OnWrite,
+						shared_from_this()));
 		}
 	};
 

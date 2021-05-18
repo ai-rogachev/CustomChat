@@ -3,7 +3,8 @@
 #include <string>
 
 #include "ReqJoinRoom.h"
-#include "ResResponse.h"
+#include "ResJoinRoom.h"
+#include "ResOtherJoinRoom.h"
 #include "Room.h"
 
 namespace PublicChat
@@ -43,11 +44,18 @@ namespace PublicChat
 		// добавить пользователя в эту комнату
 		room->Join(m_client);
 
+		// оповестить других о новом 
+		// пользователе в комнате
+		auto cmd1 = std::make_unique<ResOtherJoinRoom>(m_client->GetName());
+		auto response1 = cmd1->ToJSON();
+		
+		room->Deliver(response1);
+
 		// отправить ошибку или сообщение 
 		// об успешном выполнении
-		auto cmd = std::make_shared<ResResponse>(m_type);
-		auto response = cmd->ToJSON();
+		auto cmd2 = std::make_unique<ResJoinRoom>(room);
+		auto response2 = cmd2->ToJSON();
 
-		m_client->Send(response);
+		m_client->Send(response2);
 	}
 }

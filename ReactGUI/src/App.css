@@ -40,7 +40,8 @@
 
 .Login {
   position: relative;
-  width: 50%;
+  width: 30%;
+  max-width: 30%;
   display: inline-block;
   color: white;
   order: 1;
@@ -61,11 +62,11 @@
   margin-top: 30px;
   color: white;
   font-family: "Raleway";
-  font-size: 60px;
+  font-size: 50px;
 }
 
 .App h3 {
-  margin-top: 30px;
+  margin-top: 20px;
   color: white;
   font-family: "Raleway";
   font-size: 30px;

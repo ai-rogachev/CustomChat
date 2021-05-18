@@ -84,8 +84,8 @@ class Login extends React.Component {
     return (
       <div className="App">
 	    		<div className="col-lg-12">
-					  <h1>Welcome To MyMessenger</h1>
 					  <h3>Another one handmade application</h3>
+					  <h1>Welcome To MyMessenger</h1>
 	    		</div>
           <div className="col-lg-2">
 	    			<h5>Like a hobby</h5>

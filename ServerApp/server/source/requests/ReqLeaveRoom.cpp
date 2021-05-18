@@ -1,5 +1,7 @@
+
 #include "ReqLeaveRoom.h"
 #include "ResResponse.h"
+#include "ResOtherLeaveRoom.h"
 #include "ResError.h"
 
 namespace PublicChat
@@ -38,9 +40,19 @@ namespace PublicChat
         room->Leave(m_client);
 
         // удалить комнату если она пуста
-        if (room->IsEmpty())
+        if (room->IsEmpty()) 
+        {
             m_pReceiver->RemoveRoom(roomId);
+        }
+        else 
+        {
+            // оповестить других о новом 
+            // пользователе в комнате
+            auto cmd1 = std::make_unique<ResOtherLeaveRoom>(m_client->GetName());
+            auto response1 = cmd1->ToJSON();
 
+            room->Deliver(response1);
+        }
         // отправить ответ
         auto cmd = std::make_shared<ResResponse>(m_type);
         auto response = cmd->ToJSON();

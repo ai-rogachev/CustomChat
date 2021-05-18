@@ -34,7 +34,12 @@ namespace PublicChat
 
 	std::list<std::string> Room::GetParticipants()
 	{
-		return std::list<std::string>();
+		std::list<std::string> participants;
+		for (auto& client : m_clients)
+		{
+			participants.push_back(client->GetName());
+		}
+		return participants;
 	}
 
 	bool Room::IsClientInRoom(const std::string& name)

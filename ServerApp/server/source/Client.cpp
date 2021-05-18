@@ -50,7 +50,7 @@ namespace PublicChat
 
 	std::string Client::GetName()
 	{
-		return std::string();
+		return m_name;
 	}
 
 	void Client::SetRoom(const std::string& id)

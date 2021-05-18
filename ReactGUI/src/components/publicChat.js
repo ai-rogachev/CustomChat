@@ -7,6 +7,7 @@ import Header from "./header.js";
 import Label from "./label.js";
 import TextBox from "./textbox.js";
 import ChatEngine from "../engine/chatEngine.js";
+import { UsersList, ChatUser } from "./usersList.js"
 
 function GetObjFromJson(jsonString) {
   return JSON.parse(jsonString);
@@ -59,6 +60,7 @@ class PublicChat extends React.Component {
       labelChatHeader : "Common chat",
       inputRoom: "",
       allMessages: [],
+      users: [],
       newMsg: new ChatMessage("me", "test message"),
       isLogout : false,
       username : "",
@@ -182,26 +184,88 @@ class PublicChat extends React.Component {
   //-------------------------------------------------------
   // Обработчик ОТВЕТА сервера - войти в комнату
   handleResJoinToRoom(cmd) {
+    // заполнить список пользователей в комнате
+    let list = this.state.users;
+    console.log(cmd);
+    for( var i = 0; i < cmd.users.length; i++) {
+      let newUser = new ChatUser(cmd.users[i]);
+      list.push(newUser);
+    }
+
     this.setLableChatHeader();
     this.setState({
       disabledInput : false,
+      users : list,
+    });
+  }
+
+  //-------------------------------------------------------
+  // Обработчик ОТВЕТА сервера - войти в комнату
+  handleResFillUsersList(cmd) {
+    // Заполнить список пользователей комнаты
+    let list = this.state.users;
+    for (var user in cmd.users) {
+      let newUser = new ChatUser(user);
+      list.push(newUser);
+    }
+
+    this.setState({
+      users : list,
     });
   }
 
   //-------------------------------------------------------
   // обработчик ОТВЕТА сервера - выйти в комнату
   handleResLeaveRoom(cmd) {
+    // очитстить списсок сообщений
     let list = this.state.allMessages;
     while (list.length > 0) {
       list.pop();
     }
-
+    // очистить список пользователей в комнате
+    let users = this.state.users;
+    while (users.length > 0) {
+      users.pop();
+    }
+    
     this.setState({
       inputRoom : "",
       disabledInput : true,
-      allMessages : list
+      allMessages : list,
+      users : users
     });
     this.setDefaultLableChatHeader();
+  }
+
+  //-------------------------------------------------------
+  // Другой пользователь покинул комнату
+  handleResOtherLeaveRoom(cmd) {
+    // Найти в списке того пользователя который вышел
+    let list = this.state.users;
+    for( var i = 0; i < list.length; i++) { 
+      if ( list[i].name === cmd.user) { 
+        list.splice(i, 1); 
+      }
+    }
+    // удалить его из 
+    this.setState({
+      users : list,
+    });
+  }
+
+  //-------------------------------------------------------
+  // Другой пользователь вошел в комнату
+  handleResOtherJoinRoom(cmd) {
+    let list = this.state.users;
+    let newUser = new ChatUser(cmd.user);
+    
+    if (cmd.user === this.state.username)
+      return;
+
+    list.push(newUser);
+    this.setState({
+      users : list,
+    });
   }
 
   //-------------------------------------------------------
@@ -240,8 +304,7 @@ class PublicChat extends React.Component {
     {
       this.handleResMessage(cmd);
     }
-    else if (cmd.type === "join_room" || 
-              cmd.type === "create_room")
+    else if (cmd.type === "res_join_room")
     {
       this.handleResJoinToRoom(cmd);
     }
@@ -249,6 +312,17 @@ class PublicChat extends React.Component {
     {
       this.handleResLeaveRoom(cmd);
     }
+    else if (cmd.type === "res_other_join_room")
+    {
+      // добавить в список пользователей
+      this.handleResOtherJoinRoom(cmd);
+    }
+    else if (cmd.type === "res_other_leave_room")
+    {
+      // удалить из списка пользователей
+      this.handleResOtherLeaveRoom(cmd);
+    }
+
   }
 
   //-------------------------------------------------------
@@ -296,7 +370,8 @@ class PublicChat extends React.Component {
               />
               <Button value="Join" onClick={() => this.handleJoinToRoom()} disabledInput={!this.state.disabledInput}/>
               <Button value="Leave" onClick={() => this.handleLeaveRoom()} disabledInput={this.state.disabledInput}/>
-              <Label value="Manual: For start to chat enter the room id." />
+              <Label value="Users in room"/>
+              <UsersList users={this.state.users}/>
             </div>
           </div>
           <div className="common-chat">
