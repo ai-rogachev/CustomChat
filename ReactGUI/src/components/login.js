@@ -40,6 +40,12 @@ class Login extends React.Component {
 
   // отправить запрос на авторизацию
   handleLogin () {
+    /*
+      https://nodejs.org/api/crypto.html
+      отправить логин и публичный ключ для
+      взаимодействия с сервером
+    */
+
     let cmd = new CmdLogin(this.state.username);
     let json = GetJsonFromObj(cmd);
 

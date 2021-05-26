@@ -38,3 +38,4 @@ ReactGUI/.eslintcache
 # server - local folder
 ServerApp/out
 *.jpg
+ServerApp/extern/openssl/

@@ -4,6 +4,7 @@
 #include "rapidjson/writer.h"
 #include "rapidjson/stringbuffer.h"
 
+#include "ChainHandlerCrypto.h"
 #include "CommandManager.h"
 #include "Client.h"
 
@@ -64,7 +65,14 @@ namespace PublicChat
 		const std::shared_ptr<Client>& client,
 		std::shared_ptr<std::string> request)
 	{
-		auto cmd = CreateCommand(client, request);
+		// Преоборазовать входящий запрос
+		std::unique_ptr<IChainHandler> handler =
+			std::make_unique<ChainHandlerCrypto>();
+
+		auto req = handler->Handle(request);
+
+		// Выполнить входящий запрос
+		auto cmd = CreateCommand(client, req);
 		cmd->Execute();
 	}
 

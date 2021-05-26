@@ -1,3 +1,6 @@
 [submodule "ServerApp/extern/rapidjson"]
 	path = ServerApp/extern/rapidjson
 	url = https://github.com/Tencent/rapidjson.git
+[submodule "ServerApp/extern/cryptopp"]
+	path = ServerApp/extern/cryptopp
+	url = https://github.com/weidai11/cryptopp

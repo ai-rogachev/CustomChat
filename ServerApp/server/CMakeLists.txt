@@ -23,7 +23,7 @@ add_executable(${This} ${SERVER_SOURCECS})
 
 set_target_properties(${This} 
     PROPERTIES FOLDER Applications
-    INCLUDE_DIRECTORIES "${EXTERN_INCLUDE_DIR}/rapidjson/include;${INCLUDE_DIR};${INCLUDE_DIR}/command;${INCLUDE_DIR}/responses;${INCLUDE_DIR}/requests;"
+    INCLUDE_DIRECTORIES "${EXTERN_INCLUDE_DIR}/rapidjson/include;${INCLUDE_DIR};${INCLUDE_DIR}/command;${INCLUDE_DIR}/responses;${INCLUDE_DIR}/requests;${EXTERN_INCLUDE_DIR}"
     )
 target_link_libraries(${This} PUBLIC socket_lib)
 
