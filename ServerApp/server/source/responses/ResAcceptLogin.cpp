@@ -17,7 +17,7 @@ namespace PublicChat
 	{
 	}
 
-	void ResAcceptLogin::Execute() const
+	void ResAcceptLogin::Execute()
 	{
 	}
 
@@ -34,10 +34,17 @@ namespace PublicChat
 		jsonVal.SetString(m_type.c_str(), allocator);
 		doc.AddMember("type", jsonVal, allocator);
 
+		jsonVal.SetString(m_publicKey.c_str(), allocator);
+		doc.AddMember("server_public_key", jsonVal, allocator);
+
 		rapidjson::Writer<rapidjson::StringBuffer> writer(buffer);
 		doc.Accept(writer);
 
 		std::string result = buffer.GetString();
 		return result;
+	}
+	void ResAcceptLogin::SetServerPublicKey(const std::string key)
+	{
+		m_publicKey = key;
 	}
 }

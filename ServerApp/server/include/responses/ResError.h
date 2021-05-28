@@ -19,7 +19,7 @@ namespace PublicChat
 		~ResError();
 
 		// Inherited via Command
-		virtual void Execute() const override;
+		virtual void Execute() override;
 		virtual std::string ToJSON() override;
 
 		static std::string Type();

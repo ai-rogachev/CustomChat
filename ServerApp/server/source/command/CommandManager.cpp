@@ -32,10 +32,12 @@ namespace PublicChat
 		rapidjson::Document& doc,
 		std::unique_ptr<ReqLogin>& cmd)
 	{
-		static const char* members[] = { "name" };
+		static const char* members[] = { "name", "client_public_key" };
 		std::string login = doc[members[0]].GetString();
+		std::string clientPublicKey = doc[members[1]].GetString();
 
 		cmd->SetLogin(login);
+		cmd->SetPublicKey(clientPublicKey);
 	}
 
 	void InitReqJoinRoom(
@@ -46,7 +48,6 @@ namespace PublicChat
 		std::string roomId = doc[members[0]].GetString();
 
 		cmd->SetRoomId(roomId);
-
 	}
 
 	void InitReqMessage(
@@ -67,7 +68,7 @@ namespace PublicChat
 	{
 		// Преоборазовать входящий запрос
 		std::unique_ptr<IChainHandler> handler =
-			std::make_unique<ChainHandlerCrypto>();
+			std::make_unique<ChainHandlerCrypto>(client);
 
 		auto req = handler->Handle(request);
 
@@ -80,6 +81,9 @@ namespace PublicChat
 		const std::shared_ptr<Client>& client,
 		std::shared_ptr<std::string> request)
 	{
+		if (request->empty())
+			return std::make_unique<ResError>(client, "ERROR: empty request.");;
+
 		std::string type;
 		rapidjson::Document doc;
 		doc.Parse(request->c_str());

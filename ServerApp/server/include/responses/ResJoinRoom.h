@@ -11,7 +11,7 @@ namespace PublicChat
 		ResJoinRoom(Room* room);
 		~ResJoinRoom();
 
-		void Execute() const;
+		void Execute();
 		std::string ToJSON();
 
 	private:

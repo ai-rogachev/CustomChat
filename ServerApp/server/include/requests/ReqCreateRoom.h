@@ -13,7 +13,7 @@ namespace PublicChat
 		~ReqCreateRoom();
 
 		// Inherited via CommandEx
-		virtual void Execute() const override;
+		virtual void Execute() override;
 
 		static std::string Type();
 	};

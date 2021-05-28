@@ -3,6 +3,7 @@
 #pragma once
 
 #include "Command.h"
+#include "Client.h"
 
 namespace PublicChat
 {
@@ -13,11 +14,13 @@ namespace PublicChat
 		~ResAcceptLogin();
 
 		// Inherited via Command
-		virtual void Execute() const override;
-		
+		virtual void Execute() override;
 		virtual std::string ToJSON() override;
+
+		void SetServerPublicKey(const std::string key);
 
 	private:
 		static std::string m_type;
+		std::string m_publicKey;
 	};
 }

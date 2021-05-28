@@ -18,7 +18,7 @@ namespace PublicChat
 	{
 	}
 
-	void ResOtherLeaveRoom::Execute() const
+	void ResOtherLeaveRoom::Execute()
 	{
 	}
 

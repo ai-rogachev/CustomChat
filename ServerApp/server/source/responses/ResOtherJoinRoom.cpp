@@ -18,7 +18,7 @@ namespace PublicChat
 	{
 	}
 
-	void ResOtherJoinRoom::Execute() const
+	void ResOtherJoinRoom::Execute()
 	{
 	}
 

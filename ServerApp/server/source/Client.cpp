@@ -62,4 +62,14 @@ namespace PublicChat
 	{
 		return m_curRoom;
 	}
+
+	void Client::SetSessionKey(const std::string& key)
+	{
+		m_sessionKey = key;
+	}
+
+	std::string Client::GetSessionKey()
+	{
+		return m_sessionKey;
+	}
 }

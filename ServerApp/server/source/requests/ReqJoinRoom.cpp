@@ -32,7 +32,7 @@ namespace PublicChat
 		m_roomId = roomId;
 	}
 
-	void ReqJoinRoom::Execute() const
+	void ReqJoinRoom::Execute()
 	{
 		// проверить существует ли комната в которую
 		// пользователь хочет войти

@@ -19,7 +19,7 @@ namespace PublicChat
     {
     }
 
-    void ReqLeaveRoom::Execute() const
+    void ReqLeaveRoom::Execute()
     {
         // получить id комнаты в которой находится сейчас клиент
         auto roomId = m_client->GetRoom();

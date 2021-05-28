@@ -22,13 +22,19 @@ namespace PublicChat
 		static std::string Type();
 		
 		// Inherited via CommandEx
-		virtual void Execute() const override;
+		virtual void Execute() override;
 
 		void SetLogin(const std::string login);
+		void SetPublicKey(const std::string key);
+
+	private:
+		std::string CalcSessionKey();
 
 	private:
 		std::shared_ptr<Client> m_client;
 		std::string m_login;
+		std::string m_clientPublicKey;
+
 		static std::string m_type;
 	};
 }

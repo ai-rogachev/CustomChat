@@ -27,12 +27,19 @@ namespace PublicChat
 		void SetRoom(const std::string& id);
 		std::string GetRoom();
 
+		void SetSessionKey(const std::string& key);
+		/// <summary>
+		/// Сессионный ключ щифрования.
+		/// </summary>
+		/// <returns>Сессионный ключ.</returns>
+		std::string GetSessionKey();
+
 	private:
 		ClientType m_srvClient;
 		bool m_bAuthorization;
 		std::string m_name;
 
 		std::string m_curRoom;
+		std::string m_sessionKey;
 	};
-
 }

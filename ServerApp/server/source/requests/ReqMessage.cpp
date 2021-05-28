@@ -16,7 +16,7 @@ namespace PublicChat
     {
     }
 
-    void ReqMessage::Execute() const
+    void ReqMessage::Execute()
     {
         // получить текущую комнату в 
         // которой находится пользователь

@@ -15,7 +15,7 @@ namespace PublicChat
 	ReqLogout::~ReqLogout()
 	{
 	}
-	void ReqLogout::Execute() const
+	void ReqLogout::Execute()
 	{
 		// удалить пользователя из списка 
 		// авторизованных пользователей

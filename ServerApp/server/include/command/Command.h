@@ -16,6 +16,6 @@ namespace PublicChat
 		virtual ~Command();
 		virtual std::string ToJSON();
 		
-		virtual void Execute() const = 0;
+		virtual void Execute() = 0;
 	};
 }

@@ -10,7 +10,7 @@ namespace PublicChat
 		ResOtherLeaveRoom(const std::string& name);
 		~ResOtherLeaveRoom();
 
-		void Execute() const;
+		void Execute();
 		std::string ToJSON();
 
 	private:

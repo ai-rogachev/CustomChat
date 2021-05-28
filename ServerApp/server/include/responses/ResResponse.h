@@ -10,7 +10,7 @@ namespace PublicChat
 		ResResponse(const std::string& type);
 		~ResResponse();
 
-		void Execute() const;
+		void Execute();
 		std::string ToJSON();
 
 	private:

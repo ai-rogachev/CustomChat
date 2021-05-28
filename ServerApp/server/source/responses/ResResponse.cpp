@@ -18,7 +18,7 @@ namespace PublicChat
 	{
 	}
 
-	void ResResponse::Execute() const
+	void ResResponse::Execute()
 	{
 	}
 

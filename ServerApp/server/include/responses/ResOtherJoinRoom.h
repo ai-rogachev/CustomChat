@@ -10,7 +10,7 @@ namespace PublicChat
 		ResOtherJoinRoom(const std::string& userName);
 		~ResOtherJoinRoom();
 
-		void Execute() const;
+		void Execute();
 		std::string ToJSON();
 
 	private:

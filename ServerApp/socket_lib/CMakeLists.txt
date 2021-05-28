@@ -38,7 +38,7 @@ endif ()
 SET(USED_LIBS 
         ${Boost_SYSTEM_LIBRARY} 
         ${Boost_REGEX_LIBRARY}
-         ${Boost_LIBRARIES}
+        ${Boost_LIBRARIES}
     )
 
 set(Sources

@@ -20,7 +20,7 @@ namespace PublicChat
 	{
 	}
 
-	void ResError::Execute() const
+	void ResError::Execute()
 	{
 		m_client->Send(m_error);
 	}
