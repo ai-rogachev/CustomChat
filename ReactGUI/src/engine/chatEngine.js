@@ -1,3 +1,4 @@
+import ChatCrypto from "./publicChatCrypto.js"
 
 export default class ChatEngine {
     static #onMsg = [];
@@ -5,10 +6,11 @@ export default class ChatEngine {
     static #onClose = [];
     static #self;
     static socket;
+    static chatCrypto;
 
     constructor() {
         // Установка соединения через websocket
-        this.socket = new WebSocket("ws://188.243.16.111:8080");
+        this.socket = new WebSocket("ws://127.0.0.1:8095");
 
         this.socket.onopen = function(e) {
             console.log("[open] Соединение 1 установлено");
@@ -19,6 +21,8 @@ export default class ChatEngine {
         };
         this.socket.onerror = ChatEngine.onError;
         this.socket.onclose = ChatEngine.onClose;
+
+        this.chatCrypto = new ChatCrypto();
     }
 
     static Init() {
@@ -77,5 +81,13 @@ export default class ChatEngine {
     static ClearListener() {
         ChatEngine.#onMsg = [];
         ChatEngine.#onError = [];
+    }
+
+    static InitSessionKey(serverPublicKey) {
+        ChatEngine.#self.chatCrypto.calcSessionKey(serverPublicKey);
+    }
+
+    static GetPublicKey() {
+        return ChatEngine.#self.chatCrypto.publicKeyMy;
     }
 }

@@ -1,6 +1,7 @@
 import React from "react";
 import { Redirect } from "react-router-dom";
 import ChatEngine from "../engine/chatEngine.js";
+import ChatCrypto from "../engine/publicChatCrypto.js";
 import Button from "./button.js";
 
 import arrow1 from "./img/arrow1.png"
@@ -15,10 +16,12 @@ function GetJsonFromObj(obj) {
 }
 class CmdLogin {
   name;
+  client_public_key;
   static type;
 
-  constructor(log) {
+  constructor(log, publicKey) {
     this.name = log;
+    this.client_public_key = publicKey;
     this.type = "login";
   }
 }
@@ -45,8 +48,9 @@ class Login extends React.Component {
       отправить логин и публичный ключ для
       взаимодействия с сервером
     */
+    let key = ChatEngine.GetPublicKey();
 
-    let cmd = new CmdLogin(this.state.username);
+    let cmd = new CmdLogin(this.state.username, key);
     let json = GetJsonFromObj(cmd);
 
     ChatEngine.Send(json);
@@ -61,6 +65,16 @@ class Login extends React.Component {
     }
     else if (cmd.type === "accept_login")
     {
+      /*
+      https://www.cryptopp.com/wiki/Elliptic_Curve_Diffie-Hellman
+      Сервер вернент свой публичный ключ
+      После этого клиент сможет вычеслить ОБЩИЙ ключ
+      для общения с сервеном. Так будут шифроваться JSON 
+      строки.
+      */
+      let serverPublicKey = cmd.server_public_key;
+      ChatEngine.InitSessionKey(serverPublicKey);
+
       this.setState(
         {isAuthenticated: true}
       );
