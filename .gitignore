@@ -39,3 +39,4 @@ ReactGUI/.eslintcache
 ServerApp/out
 *.jpg
 ServerApp/extern/openssl/
+ServerApp/extern/cryptopp
