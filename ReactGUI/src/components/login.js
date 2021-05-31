@@ -1,7 +1,6 @@
 import React from "react";
 import { Redirect } from "react-router-dom";
 import ChatEngine from "../engine/chatEngine.js";
-import ChatCrypto from "../engine/publicChatCrypto.js";
 import Button from "./button.js";
 
 import arrow1 from "./img/arrow1.png"

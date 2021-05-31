@@ -31,9 +31,12 @@ export default class ChatEngine {
 
     static OnMessage(event) {
         console.log("OnMessage");
+        let msg = event.data;
+        // расшифровка сообщения 
+        let decrypt = ChatEngine.#self.chatCrypto.decrypt(msg);
         for (let index = 0; index < ChatEngine.#onMsg.length; index++) {
             const callback = ChatEngine.#onMsg[index];
-            callback(event.data);
+            callback(decrypt);
         }
     }
 
@@ -60,7 +63,9 @@ export default class ChatEngine {
     // отправить сообщение на сервер
     static Send(msg) {
         console.log(msg);
-        ChatEngine.#self.socket.send(msg);
+        // шифрование сообщения
+        let crypt =  ChatEngine.#self.chatCrypto.encrypt(msg);
+        ChatEngine.#self.socket.send(crypt);
     }
 
     // добавить подпищика на получение сообщений
@@ -89,5 +94,9 @@ export default class ChatEngine {
 
     static GetPublicKey() {
         return ChatEngine.#self.chatCrypto.publicKeyMy;
+    }
+
+    static TestCrypto() {
+        ChatEngine.#self.chatCrypto.Test();
     }
 }
