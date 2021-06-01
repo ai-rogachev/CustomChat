@@ -5,22 +5,22 @@
 
 namespace PublicChat 
 {
-	class ChainHandlerCrypto : public AbstractHandler
+	class ChainHandlerEncrypt : public AbstractHandler
 	{
 	public:
-		ChainHandlerCrypto(std::shared_ptr<Client> client);
+		ChainHandlerEncrypt(Client* client);
 
 		/// <summary>
-		/// Выполняется только расшифровка 
+		/// Выполняется только шифровние 
 		/// входящего сообщения от пользователя
 		/// по его сеансовому ключу.
 		/// </summary>
 		/// <param name="request">Входящий запрос.</param>
 		/// <returns>Расщифрованный запрос.</returns>
-		std::shared_ptr<std::string> Handle(std::shared_ptr<std::string> request) override;
+		std::string Handle(const std::string& request) override;
 
 	private:
 		std::string m_publicKey;
-		std::shared_ptr<Client> m_client;
+		Client* m_client;
 	};
 }

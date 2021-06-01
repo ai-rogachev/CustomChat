@@ -24,8 +24,8 @@ namespace PublicChat
 		/// <summary>
 		/// Отправить всем участникам группы
 		/// </summary>
-		/// <param name="msg"></param>
-		void Deliver(const std::string& msg);
+		/// <param name="response"></param>
+		void Deliver(const std::string& response);
 
 		std::string GetId();
 

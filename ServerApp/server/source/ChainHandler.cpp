@@ -14,7 +14,7 @@ namespace PublicChat
         return handler;
     }
 
-    std::shared_ptr<std::string> AbstractHandler::Handle(std::shared_ptr<std::string> request)
+    std::string AbstractHandler::Handle(const std::string& request)
     {
         if (this->m_nextHandler) {
             return this->m_nextHandler->Handle(request);

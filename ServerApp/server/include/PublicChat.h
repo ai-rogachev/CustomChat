@@ -28,7 +28,7 @@ namespace PublicChat
 	private:
 		void OnReceiveRequest(
 			const std::shared_ptr<Client>& client,
-			std::shared_ptr<std::string> message
+			const std::string& message
 		);
 
 		void OnClosed(

@@ -28,6 +28,16 @@ namespace PublicChat
 		void SetPublicKey(const std::string key);
 
 	private:
+		/// <summary>
+		/// Обмен секретным ключом при логировании
+		/// пользователя. Используется алгоритм 
+		/// Elliptic-curve Diffie–Hellman (ECDH).
+		/// Клиент отправляет свой публичный ключ,
+		/// на его основе вычисляется общий ключ.
+		/// После чего клиент получает публичный ключ
+		/// сервера и также вычисляет общий ключ.
+		/// </summary>
+		/// <returns>Публичный ключ сервера в формате HEX.</returns>
 		std::string CalcSessionKey();
 
 	private:

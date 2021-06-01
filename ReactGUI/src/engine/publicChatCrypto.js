@@ -64,7 +64,7 @@ const algorithm = 'aes-256-cbc';
     Test() {
         // Generate Alice's keys...
         const alice = createECDH('secp256k1');
-        //const aliceKey = alice.generateKeys();
+        const aliceKey = alice.generateKeys();
 
         // Generate Bob's keys...
         const bob = createECDH('secp256k1');
@@ -74,6 +74,8 @@ const algorithm = 'aes-256-cbc';
         const aliceSecret = alice.computeSecret(bobKey);
 
         let key = aliceSecret.toString('hex');
+        console.log("key = " + key);
+
         let plainText = "test text for check crypto";
         
         let crypto = this.encryptWithKey(plainText, key);

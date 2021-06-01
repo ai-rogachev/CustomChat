@@ -9,7 +9,7 @@ namespace PublicChat
 	{
 	public:
 		virtual IChainHandler* SetNext(IChainHandler* handler) = 0;
-		virtual std::shared_ptr<std::string> Handle(std::shared_ptr<std::string> requerst) = 0;
+		virtual std::string Handle(const std::string& request) = 0;
 	};
 
 	class AbstractHandler : public IChainHandler
@@ -19,7 +19,7 @@ namespace PublicChat
 
 		// Inherited via IChainHandler
 		virtual IChainHandler* SetNext(IChainHandler* handler) override;
-		virtual std::shared_ptr<std::string> Handle(std::shared_ptr<std::string> requerst) override;
+		virtual std::string Handle(const std::string& request) override;
 
 	private:
 		IChainHandler* m_nextHandler;

@@ -23,12 +23,12 @@ namespace PublicChat
 
 		std::weak_ptr<Client> clientWeak(newClient);
 
-		auto onReceived = [newClient, this](const std::string& msg)
+		auto onReceived = [newClient, this](const std::string& request)
 		{
 			//auto client = clientWeak.lock();
 			//if (!client)
 			//	return;
-			auto message = std::make_shared<std::string>(std::string(msg));
+			auto message = std::string(request);
 			this->OnReceiveRequest(newClient, message);
 		};
 
@@ -68,7 +68,7 @@ namespace PublicChat
 
 	void PublicChat::OnReceiveRequest(
 		const std::shared_ptr<Client>& client,
-		std::shared_ptr<std::string> request)
+		const std::string& request)
 	{
 		m_cmdManager->ExecuteRequest(client, request);
 	}

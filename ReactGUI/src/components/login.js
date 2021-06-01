@@ -53,6 +53,7 @@ class Login extends React.Component {
     let json = GetJsonFromObj(cmd);
 
     ChatEngine.Send(json);
+    //ChatEngine.TestCrypto();
   };
 
   // обработка ответа сервера

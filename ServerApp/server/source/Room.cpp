@@ -52,12 +52,12 @@ namespace PublicChat
 		return m_clients.empty();
 	}
 
-	void Room::Deliver(const std::string& msg)
+	void Room::Deliver(const std::string& response)
 	{
 		std::lock_guard<std::mutex> lock(m_mutex);
 		for (auto client : m_clients)
 		{
-			client->Send(msg);
+			client->Send(response);
 		}
 	}
 	std::string Room::GetId()

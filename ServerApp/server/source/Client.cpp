@@ -1,8 +1,34 @@
 #include <iostream>
+#include <memory>
+
 #include "Client.h"
+#include "ChainHandlerEncrypt.h"
+
+#include "cryptopp/osrng.h"
+#include "cryptopp/aes.h"
+#include "cryptopp/eccrypto.h"
+#include "cryptopp/secblock.h"
+#include "cryptopp/oids.h"
+// ASN1 is a namespace, not an object
+#include "cryptopp/asn.h"
+#include "cryptopp/integer.h"
+#include "cryptopp/config_int.h"
+#include <cryptopp/files.h>
+#include <cryptopp/hex.h>
 
 namespace PublicChat
 {
+	using CryptoPP::AutoSeededRandomPool;
+	using CryptoPP::AutoSeededX917RNG;
+	using CryptoPP::AES;
+	using CryptoPP::ECP;
+	using CryptoPP::ECDH;
+	using CryptoPP::SecByteBlock;
+	using CryptoPP::OID;
+	using CryptoPP::Integer;
+	using namespace CryptoPP;
+	using namespace CryptoPP::ASN1;
+
 	Client::Client(ClientType& client) : 
 		m_srvClient(client),
 		m_bAuthorization(false),
@@ -11,13 +37,18 @@ namespace PublicChat
 	{
 	}
 
-	void Client::Send(const std::string& msg)
+	void Client::Send(const std::string& response)
 	{
 		if (!m_bAuthorization)
 			return;
 
-		std::cout << "send message - " << msg << std::endl;
-		m_srvClient->SendResponse(msg);
+		// Преоборазовать входящий запрос
+		std::unique_ptr<IChainHandler> handler =
+			std::make_unique<ChainHandlerEncrypt>(this);
+		auto res = handler->Handle(response);
+		
+		std::cout << "send message - " << res << std::endl;
+		m_srvClient->SendResponse(res);
 	}
 
 	void Client::Close()

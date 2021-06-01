@@ -26,12 +26,12 @@ namespace PublicChat
 
 		void ExecuteRequest(
 			const std::shared_ptr<Client>& client,
-			std::shared_ptr<std::string> request);
+			const std::string& request);
 	
 	private:
 		std::unique_ptr<Command> CreateCommand(
 			const std::shared_ptr<Client>& client,
-			std::shared_ptr<std::string> request);
+			const std::string& request);
 
 		std::unique_ptr<Command> GetCommand(std::string type,
 			const std::shared_ptr<Client>& client,

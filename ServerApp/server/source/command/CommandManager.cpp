@@ -4,7 +4,7 @@
 #include "rapidjson/writer.h"
 #include "rapidjson/stringbuffer.h"
 
-#include "ChainHandlerCrypto.h"
+#include "ChainHandlerDecrypt.h"
 #include "CommandManager.h"
 #include "Client.h"
 
@@ -64,11 +64,11 @@ namespace PublicChat
 
 	void CommandManager::ExecuteRequest(
 		const std::shared_ptr<Client>& client,
-		std::shared_ptr<std::string> request)
+		const std::string& request)
 	{
 		// Преоборазовать входящий запрос
 		std::unique_ptr<IChainHandler> handler =
-			std::make_unique<ChainHandlerCrypto>(client);
+			std::make_unique<ChainHandlerDecrypt>(client);
 
 		auto req = handler->Handle(request);
 
@@ -79,16 +79,16 @@ namespace PublicChat
 
 	std::unique_ptr<Command> CommandManager::CreateCommand(
 		const std::shared_ptr<Client>& client,
-		std::shared_ptr<std::string> request)
+		const std::string& request)
 	{
-		if (request->empty())
+		if (request.empty())
 			return std::make_unique<ResError>(client, "ERROR: empty request.");;
 
 		std::string type;
 		rapidjson::Document doc;
-		doc.Parse(request->c_str());
+		doc.Parse(request.c_str());
 
-		if (!request->empty())
+		if (!request.empty())
 		{
 			static const char* members[] = { "type" };
 			type = doc[members[0]].GetString();
