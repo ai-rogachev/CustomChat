@@ -21,7 +21,7 @@ const algorithm = 'aes-256-cbc';
     // создается текущий ключ шифрования.
     calcSessionKey(publicServerKey) {
         let serverKey = new Buffer.from(publicServerKey, "hex");
-        this.#sessionKey = this.#curUser.computeSecret(serverKey);
+        this.#sessionKey = this.#curUser.computeSecret(serverKey).toString('hex');
         console.debug(this.#sessionKey);
     }
 

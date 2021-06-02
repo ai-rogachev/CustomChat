@@ -61,7 +61,7 @@ namespace PublicChat
 			secKey.size());
 
 		AutoSeededRandomPool prng;
-		SecByteBlock iv(AES::BLOCKSIZE);
+		SecByteBlock iv(0, AES::BLOCKSIZE);
 		//prng.GenerateBlock(iv, iv.size());
 		std::string decrypted;
 
