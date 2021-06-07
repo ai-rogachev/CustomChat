@@ -35,10 +35,9 @@ namespace PublicChat
 
 	std::string ChainHandlerEncrypt::Handle(const std::string& request)
 	{
-		if (!m_client->IsAuthorized())
-			return request;
-
 		auto sessionKey = m_client->GetSessionKey();
+		if (sessionKey.empty())
+			return request;
 
 		// https://www.cryptopp.com/wiki/Advanced_Encryption_Standard
 		std::string secKey;

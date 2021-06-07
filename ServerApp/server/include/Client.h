@@ -11,7 +11,7 @@ namespace PublicChat
 	public:
 		Client(ClientType& client);
 		
-		void Send(const std::string& response);
+		void Send(const std::string& response, bool protect = true);
 		void Close();
 		
 		virtual void Start(

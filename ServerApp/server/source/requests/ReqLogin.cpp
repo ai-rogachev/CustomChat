@@ -1,3 +1,5 @@
+#include <sstream>
+
 #include "ReqLogin.h"
 #include "ResAcceptLogin.h"
 
@@ -52,7 +54,7 @@ namespace PublicChat
 		cmd->SetServerPublicKey(serverPublicKey);
 		auto response = cmd->ToJSON();
 
-		m_client->Send(response);
+		m_client->Send(response, false);
 	}
 
 	std::string ReqLogin::CalcSessionKey()

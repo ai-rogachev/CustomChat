@@ -22,7 +22,8 @@ namespace PublicChat
 
 	void ResError::Execute()
 	{
-		m_client->Send(m_error);
+		bool protect = m_client->IsAuthorized();
+		m_client->Send(m_error, protect);
 	}
 	std::string ResError::ToJSON()
 	{

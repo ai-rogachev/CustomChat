@@ -37,16 +37,17 @@ namespace PublicChat
 	{
 	}
 
-	void Client::Send(const std::string& response)
+	void Client::Send(const std::string& response, bool protect)
 	{
-		if (!m_bAuthorization)
-			return;
+		std::string res = response;
+		if (protect)
+		{
+			// Преоборазовать входящий запрос
+			std::unique_ptr<IChainHandler> handler =
+				std::make_unique<ChainHandlerEncrypt>(this);
+			res = handler->Handle(response);
+		}
 
-		// Преоборазовать входящий запрос
-		std::unique_ptr<IChainHandler> handler =
-			std::make_unique<ChainHandlerEncrypt>(this);
-		auto res = handler->Handle(response);
-		
 		std::cout << "send message - " << res << std::endl;
 		m_srvClient->SendResponse(res);
 	}

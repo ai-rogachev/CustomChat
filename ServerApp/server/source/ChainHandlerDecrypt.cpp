@@ -36,13 +36,12 @@ namespace PublicChat
 
 	std::string ChainHandlerDecrypt::Handle(const std::string& request)
 	{
-		if (!m_client->IsAuthorized())
-			return request;
-
 		// Advanced Encryption Standard - 128
 		// https://www.cryptopp.com/wiki/Advanced_Encryption_Standard
 
 		auto sessionKey = m_client->GetSessionKey();
+		if (sessionKey.empty())
+			return request;
 
 		std::string secKey;
 		CryptoPP::StringSource ssource(sessionKey, true,
