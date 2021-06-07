@@ -1,0 +1,30 @@
+
+.side-drawer {
+    margin-top: 80px;
+    background-color:  #143346;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 80%;
+    max-width: 400px;
+    z-index: 200;
+    box-shadow: 1px 0px 7px rgba(0,0,0,0.5); 
+    transform: translateX(-1000%);
+    transition: transform 0.3s ease-in-out;
+    overflow-y: scroll;
+    scroll-behavior: smooth;
+}
+
+.side-drawer.open {
+   transform: translateX(0);
+   padding: 20px;
+   height: 60%;
+   overflow-y: scroll;
+   scroll-behavior: smooth;
+}
+
+.side-drawer.open .button{
+    width: 100%;
+    height: 30px;
+    margin-top: 10px;
+  }

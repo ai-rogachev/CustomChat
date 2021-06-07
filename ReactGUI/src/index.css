@@ -12,8 +12,6 @@ ol, ul {
   text-align: center;
 }
 
-
-
 input[type=text],
 input[type=password] {
   width: 100%;
@@ -44,6 +42,24 @@ input[disabled]{
   height: 80vh;
 }
 
+#main-header {
+  display: flex;
+  margin-top: 5px;
+  flex-direction: row;
+  text-align: center;
+}
+
+#main-header .button {
+  margin-top: 5px;
+  display: flex;
+  background-color: unset;
+  flex-direction: row;
+  width: 75px;
+  border-top: 5px;
+  border-radius: 0;
+  margin-right: 25px;
+}
+
 .class-header {
   display: flex;
   flex-direction: column;
@@ -53,17 +69,19 @@ input[disabled]{
   color: azure;
 }
 
-.user-input-area {
-  margin-top: 5px;
-  margin-right: 20px;
-  width: 30%;
-  max-width: 250px;
+
+#drawer {
+  width: drawerWidth;
+  background-color: #143346;
+  flexShrink: 0;
 }
 
-.user-input-area .button{
-  width: 100%;
-  height: 30px;
-  margin-top: 10px;
+#drawerPaper {
+  width: drawerWidth;
+}
+
+.user-input-area {
+  margin-top: 5px;
 }
 
 .reg-name {
@@ -94,10 +112,11 @@ input[disabled]{
 
 .common-chat {
   display: flex;
-  flex-basis: 50%;
+  flex-basis: 100%;
+  max-width: 650px;
   flex-direction: column;
   height: 100%;
-  padding: 10px;
+  padding: 0px;
   box-sizing: border-box;
 }
 
@@ -192,6 +211,7 @@ div > div {
 .usersWindow {
   display: flex;
   height: 100%;
+  margin-bottom: 10px;
   background: rgb(233, 229, 229);
   border-radius: 5px;
 }
@@ -203,7 +223,7 @@ div > div {
   padding: 0 0 0px 0;
   margin-top: 10px;
   margin-bottom: 10px;
-  overflow: hidden;
+  overflow-y: hidden;
   scroll-behavior: smooth;
 }
 

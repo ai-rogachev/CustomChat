@@ -52,7 +52,7 @@ class Login extends React.Component {
     let cmd = new CmdLogin(this.state.username, key);
     let json = GetJsonFromObj(cmd);
 
-    ChatEngine.Send(json);
+    ChatEngine.Send(json, false);
     //ChatEngine.TestCrypto();
   };
 
@@ -74,7 +74,8 @@ class Login extends React.Component {
       */
       let serverPublicKey = cmd.server_public_key;
       ChatEngine.InitSessionKey(serverPublicKey);
-
+      ChatEngine.ClientAuthenticated();
+      
       this.setState(
         {isAuthenticated: true}
       );
@@ -104,14 +105,8 @@ class Login extends React.Component {
     return (
       <div className="App">
 	    		<div className="col-lg-12">
-					  <h3>Another one handmade application</h3>
 					  <h1>Welcome To MyMessenger</h1>
-	    		</div>
-          <div className="col-lg-2">
-	    			<h5>Like a hobby</h5>
-	    			<p>Simple client and simple server as result of learning socket programming.</p>
-	    			<img className="hidden-xs hidden-sm hidden-md" src={arrow1} alt="description"/>
-	    		</div>       
+	    		</div>      
           <div className="Login">
             <p>
               Login with one of your username. It can be anything. 
@@ -121,11 +116,6 @@ class Login extends React.Component {
             <input onChange = {(event) => this.handleInputChange(event)} type="text" />
             <Button value="Login" onClick={() => this.handleLogin()} />
           </div>
-          <div className="col-lg-2">
-	    			<img className="hidden-xs hidden-sm hidden-md" src={arrow2} alt="description"/>
-	    			<h5>Simple Design</h5>
-	    			<p>Minimalistic style of the application with minimal features.</p>
-	    		</div>
           <div className="col-lg-12">
             <h3>Just send message...</h3>
             <h3>Just for fun :))</h3>

@@ -7,10 +7,12 @@ export default class ChatEngine {
     static #self;
     static socket;
     static chatCrypto;
+    static #isAuthenticated = false; // пользователь авторизован
 
     constructor() {
         // Установка соединения через websocket
-        this.socket = new WebSocket("ws://127.0.0.1:8095");
+        //this.socket = new WebSocket("ws://127.0.0.1:8095");
+        this.socket = new WebSocket("ws://188.243.16.111:80");
 
         this.socket.onopen = function(e) {
             console.log("[open] Соединение 1 установлено");
@@ -32,8 +34,11 @@ export default class ChatEngine {
     static OnMessage(event) {
         console.log("OnMessage");
         let msg = event.data;
-        // расшифровка сообщения 
-        let decrypt = ChatEngine.#self.chatCrypto.decrypt(msg);
+        // расшифровка сообщения
+        let decrypt = msg;
+        if (ChatEngine.#isAuthenticated)
+            decrypt = ChatEngine.#self.chatCrypto.decrypt(msg);
+
         for (let index = 0; index < ChatEngine.#onMsg.length; index++) {
             const callback = ChatEngine.#onMsg[index];
             callback(decrypt);
@@ -61,10 +66,12 @@ export default class ChatEngine {
     }
 
     // отправить сообщение на сервер
-    static Send(msg) {
+    static Send(msg, cryptFlag) {
         console.log(msg);
         // шифрование сообщения
-        let crypt =  ChatEngine.#self.chatCrypto.encrypt(msg);
+        let crypt = msg;
+        if (ChatEngine.#isAuthenticated)
+            crypt =  ChatEngine.#self.chatCrypto.encrypt(msg);
         ChatEngine.#self.socket.send(crypt);
     }
 
@@ -98,5 +105,13 @@ export default class ChatEngine {
 
     static TestCrypto() {
         ChatEngine.#self.chatCrypto.Test();
+    }
+
+    static ClientAuthenticated() {
+        ChatEngine.#isAuthenticated = true;
+    }
+
+    static ClientLogout() {
+        ChatEngine.#isAuthenticated = false;
     }
 }

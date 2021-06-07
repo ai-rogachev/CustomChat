@@ -8,6 +8,9 @@ import Label from "./label.js";
 import TextBox from "./textbox.js";
 import ChatEngine from "../engine/chatEngine.js";
 import { UsersList, ChatUser } from "./usersList.js"
+import SlideDrawer from "./drawer.js"
+import Backdrop from "./backdrop.js"
+import menuIcon from "./img/menu.jpg"
 
 function GetObjFromJson(jsonString) {
   return JSON.parse(jsonString);
@@ -65,10 +68,25 @@ class PublicChat extends React.Component {
       isLogout : false,
       username : "",
       connectionClosed : false,
-      disabledInput : true
+      disabledInput : true,
+      openDrawer : true
     };
   }
 
+  //-------------------------------------------------------
+  drawerToggleClickHandler = () => {
+    this.setState({
+      openDrawer: !this.state.openDrawer
+    })
+  }  
+
+  //-------------------------------------------------------
+  backdropClickHandler = () => {
+    this.setState({
+      openDrawer: false
+    })
+  }
+  
   //-------------------------------------------------------
   setDefaultLableChatHeader() {
     this.setState({
@@ -161,7 +179,7 @@ class PublicChat extends React.Component {
     1. Сформировать новый ключ для общения с пользователями в комнате.
     2. Зашифровать запрос на сервер.
     */
-
+  
     let request = new ReqJoinToRoom(this.state.inputRoom);
     this.sendRequest(request);
   }
@@ -183,6 +201,9 @@ class PublicChat extends React.Component {
   //-------------------------------------------------------
   // Обработчик ОТВЕТА сервера - выйти из приложения
   handleResLogout() {
+
+    ChatEngine.ClientLogout();
+
     this.setState({
       isLogout : true
     });
@@ -209,6 +230,7 @@ class PublicChat extends React.Component {
     this.setLableChatHeader();
     this.setState({
       disabledInput : false,
+      openDrawer : false,
       users : list,
     });
   }
@@ -345,7 +367,7 @@ class PublicChat extends React.Component {
     let json = GetJsonFromObj(cmd);
     console.log(json);
 
-    ChatEngine.Send(json);
+    ChatEngine.Send(json, true);
   }
 
   //-------------------------------------------------------
@@ -369,11 +391,8 @@ class PublicChat extends React.Component {
 
     return (
       <div className="public-chat">
-        <div>
-          <Header value="TEST Web APP - PUBLIC CHAT" />
-        </div>
         <div id="main">
-          <div className="user-input-area">
+          <SlideDrawer show={this.state.openDrawer}>
             <div className="reg-name">
               <Label value={"Hi " + this.state.username} />
               <Label value="Enter room id:" />
@@ -387,8 +406,14 @@ class PublicChat extends React.Component {
               <Label value="Users in room"/>
               <UsersList users={this.state.users}/>
             </div>
-          </div>
+          </SlideDrawer>
           <div className="common-chat">
+            <div id="main-header">
+              <Button onClick={() => this.drawerToggleClickHandler()}>
+                <img src={menuIcon} />
+              </Button>
+              <Header value="GOLDFISH CHAT" />
+            </div>
             <div className="common-chat-header">
               <Label value={this.state.labelChatHeader} />
               <Button value="Logout" onClick={() => this.handleLogout()} />

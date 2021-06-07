@@ -27,10 +27,12 @@ const algorithm = 'aes-256-cbc';
 
     // AES 256 mode CBC
     encrypt(text) {
+        console.log("encrypt");
         return this.encryptWithKey(text, this.#sessionKey);
     }
     // AES 256 mode CBC
     decrypt(text) {
+        console.log("decrypt");
         return this.decryptWithKey(text, this.#sessionKey);
     }
 

@@ -41,3 +41,4 @@ ServerApp/out
 ServerApp/extern/openssl/
 ServerApp/extern/cryptopp
 /sample/CryptoTest
+/ReactGUI/build
