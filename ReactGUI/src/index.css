@@ -53,11 +53,14 @@ input[disabled]{
   margin-top: 5px;
   display: flex;
   background-color: unset;
-  flex-direction: row;
-  width: 75px;
   border-top: 5px;
   border-radius: 0;
   margin-right: 25px;
+}
+
+#menu-icon {
+  width: 64px;
+  height: 64px;
 }
 
 .class-header {
@@ -123,6 +126,7 @@ input[disabled]{
 .common-chat-header {
   display: flex;
   flex-direction: row;
+  margin: 2px;
 }
 
 .common-chat-header .button {

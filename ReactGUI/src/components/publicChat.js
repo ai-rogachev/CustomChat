@@ -10,7 +10,7 @@ import ChatEngine from "../engine/chatEngine.js";
 import { UsersList, ChatUser } from "./usersList.js"
 import SlideDrawer from "./drawer.js"
 import Backdrop from "./backdrop.js"
-import menuIcon from "./img/menu.jpg"
+import menuIcon from "./img/menu.png"
 
 function GetObjFromJson(jsonString) {
   return JSON.parse(jsonString);
@@ -410,7 +410,7 @@ class PublicChat extends React.Component {
           <div className="common-chat">
             <div id="main-header">
               <Button onClick={() => this.drawerToggleClickHandler()}>
-                <img src={menuIcon} />
+                <img id="menu-icon" src={menuIcon} />
               </Button>
               <Header value="GOLDFISH CHAT" />
             </div>
