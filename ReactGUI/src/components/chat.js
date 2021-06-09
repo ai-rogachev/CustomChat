@@ -8,6 +8,7 @@ export class ChatMessage {
   data;
   received;
   id;
+  time;
 
   constructor(uid, text) {
     this.type = "message"
@@ -15,6 +16,7 @@ export class ChatMessage {
     this.data = new ChatData(text);
     this.received = false;
     this.id = ++ChatMessage.lastId;
+    this.time =  new Date().toLocaleTimeString();
   }
 }
 
@@ -53,7 +55,11 @@ export class ChatView extends React.Component {
     this.groupMessage = props.allMessages;
   }
 
-  render() {
+  scrollToBottom = () => {
+    this.messagesEnd.scrollIntoView({ behavior: "smooth" });
+  }
+
+  render() {   
     return (
       <div className="chatWindow">
         <ul className="chat" id="chatList">
@@ -63,6 +69,7 @@ export class ChatView extends React.Component {
               {data.received === false ? (
                 <li className="self">
                   <div className="msg">
+                    <time>{data.time}</time>
                     <p>{data.sender.uid}</p>
                     <div className="message">{data.data.text}</div>
                   </div>
@@ -70,6 +77,7 @@ export class ChatView extends React.Component {
               ) : (
                 <li className="other">
                   <div className="msg">
+                    <time>{data.time}</time>
                     <p>{data.sender.uid}</p>
                     <div className="message">{data.data.text}</div>
                   </div>

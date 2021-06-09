@@ -11,6 +11,7 @@ import { UsersList, ChatUser } from "./usersList.js"
 import SlideDrawer from "./drawer.js"
 import Backdrop from "./backdrop.js"
 import menuIcon from "./img/menu.png"
+import notify from './sound/splash.mp3';
 
 function GetObjFromJson(jsonString) {
   return JSON.parse(jsonString);
@@ -86,6 +87,12 @@ class PublicChat extends React.Component {
       openDrawer: false
     })
   }
+
+  //-------------------------------------------------------
+  playNotification() {  
+    let audio = new Audio(notify);
+    audio.play();
+  }
   
   //-------------------------------------------------------
   setDefaultLableChatHeader() {
@@ -96,7 +103,7 @@ class PublicChat extends React.Component {
 
   //-------------------------------------------------------
   setLableChatHeader() {
-    let newLabel = "Chat for ROOM = / " + this.state.inputRoom + " /";
+    let newLabel = "ROOM = " + this.state.inputRoom;
     this.setState({
       labelChatHeader : newLabel
     });
@@ -105,9 +112,8 @@ class PublicChat extends React.Component {
   //-------------------------------------------------------
   hanldePressEnter(event) {
     if (event.keyCode === 13) {
-      console.log("Press key " + event.keyCode);
-
       // send to server
+      this.handleSendText();
 
       this.setState({
         inputMessage : ""
@@ -311,8 +317,14 @@ class PublicChat extends React.Component {
     if (cmd.sender.uid === this.state.username)
       return;
 
+    // Звуковое оповещение
+    this.playNotification();
+
+    var now = new Date();
+    var nowStr = now.toLocaleTimeString();
     cmd.received = true;
     cmd.id = ++ChatMessage.lastId;
+    cmd.time = nowStr;
 
     // добавить в общий список
     let list = this.state.allMessages;

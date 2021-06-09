@@ -50,17 +50,19 @@ input[disabled]{
 }
 
 #main-header .button {
-  margin-top: 5px;
   display: flex;
+  max-width: 100%;
+  max-height: 100%;
   background-color: unset;
-  border-top: 5px;
   border-radius: 0;
+  margin-top: auto;
+  margin-bottom: auto;
   margin-right: 25px;
 }
 
 #menu-icon {
-  width: 64px;
-  height: 64px;
+  max-width: 100%;
+  max-height: 100%;
 }
 
 .class-header {
@@ -104,7 +106,9 @@ input[disabled]{
   height: 20%;
   display: flex;
   margin-top: 5px;
+  padding-bottom: 10px;
   flex-direction: row;
+  min-height: 70px;
 }
 
 .input-chat-box .button {
@@ -133,7 +137,7 @@ input[disabled]{
   margin-top: auto;
   margin-bottom: auto;
   margin-left: auto;
-  height: 30px;
+  max-height: 30px;
   border-radius: 0px; 
   background: #4eb5e5;
 }
@@ -250,6 +254,7 @@ div > div {
 
 .message {
   font-size: 15px !important;
+  overflow-wrap: anywhere;
 }
 
 /* M E S S A G E S */
@@ -320,6 +325,7 @@ div > div {
   order: 1;
   border-top-left-radius: 0px;
   box-shadow: -1px 2px 0px #d4d4d4;
+  max-width: 45%;
 }
 .other:before {
   content: "";
@@ -342,6 +348,7 @@ div > div {
   order: 1;
   border-bottom-right-radius: 0px;
   box-shadow: 1px 2px 0px #d4d4d4;
+  max-width: 45%;
 }
 .self .avatar {
   order: 2;
@@ -362,7 +369,6 @@ div > div {
 
 .msg {
   background: white;
-  min-width: fit-content;
   padding: 10px;
   border-radius: 10px;
   box-shadow: 0px 2px 0px rgba(0, 0, 0, 0.07);
