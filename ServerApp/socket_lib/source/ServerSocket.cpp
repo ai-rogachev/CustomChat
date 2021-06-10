@@ -318,10 +318,10 @@ namespace Sockets
 		return true;
 	}
 
-	bool ServerSocket::Listen(OnAcceptClient onAcceptClient)
+	bool ServerSocket::Listen(OnAcceptClient onAcceptClient, uint16_t threadsCount)
 	{
 		auto const address = net::ip::make_address(m_impl->m_ip);
-		auto const threads = 1; //std::max<int>(1, std::atoi(argv[3]));
+		auto const threads = threadsCount;
 
 		m_impl->m_ioc = std::make_shared<net::io_context>(threads);
 		// Create and launch a listening port

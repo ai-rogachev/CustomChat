@@ -10,8 +10,8 @@ namespace PublicChat
 	void PublicChat::Login(const std::shared_ptr<Client>& client)
 	{
 		std::lock_guard<std::mutex> lock(m_mutex);
-
 		m_authClients.emplace_back(client);
+		m_logger->LogEvent(Log::LET_TRACE, "Login client " + client->GetName());
 	}
 
 	void PublicChat::AcceptClient(ClientType&& client)
@@ -48,12 +48,15 @@ namespace PublicChat
 		auto room = std::make_unique<Room>(id);
 		m_rooms.emplace(id, std::move(room));
 
+		m_logger->LogEvent(Log::LET_TRACE, "Create room " + id);
+
 		return m_rooms[id].get();
 	}
 
 	void PublicChat::RemoveRoom(const std::string& id)
 	{
 		m_rooms.erase(id);
+		m_logger->LogEvent(Log::LET_TRACE, "Remove room " + id);
 	}
 
 	Room* PublicChat::GetRoom(const std::string& id)
@@ -64,6 +67,11 @@ namespace PublicChat
 			return nullptr;
 
 		return m_rooms[id].get();
+	}
+
+	void PublicChat::SetLogger(Log::ILogger* logger)
+	{
+		m_logger = logger;
 	}
 
 	void PublicChat::OnReceiveRequest(
@@ -92,6 +100,7 @@ namespace PublicChat
 				return client.get() == item.get();
 			}
 		);
+		m_logger->LogEvent(Log::LET_TRACE, "Client closed " + client->GetName());
 	}
 	void PublicChat::Logout(const std::shared_ptr<Client>& client)
 	{
@@ -115,5 +124,6 @@ namespace PublicChat
 				return client.get() == item.get();
 			}
 		);
+		m_logger->LogEvent(Log::LET_TRACE, "User logout " + client->GetName());
 	}
 }  

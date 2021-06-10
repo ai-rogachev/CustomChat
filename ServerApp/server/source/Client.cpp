@@ -47,8 +47,6 @@ namespace PublicChat
 				std::make_unique<ChainHandlerEncrypt>(this);
 			res = handler->Handle(response);
 		}
-
-		std::cout << "send message - " << res << std::endl;
 		m_srvClient->SendResponse(res);
 	}
 

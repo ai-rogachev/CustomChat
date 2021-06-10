@@ -6,6 +6,7 @@
 #include "Client.h"
 #include "CommandManager.h"
 #include "IReqReceiver.h"
+#include "ILogger.h"
 
 namespace PublicChat
 {
@@ -25,6 +26,8 @@ namespace PublicChat
 
 		Room* GetRoom(const std::string& id) override;
 
+		void SetLogger(Log::ILogger* logger);
+
 	private:
 		void OnReceiveRequest(
 			const std::shared_ptr<Client>& client,
@@ -34,6 +37,9 @@ namespace PublicChat
 		void OnClosed(
 			const std::shared_ptr<Client>& client
 		);
+
+		// Inherited via IReqReceiver
+		virtual void Logout(const std::shared_ptr<Client>& client) override;
 
 	private:
 		std::mutex m_mutex;
@@ -48,7 +54,6 @@ namespace PublicChat
 
 		std::unique_ptr<CommandManager> m_cmdManager;
 
-		// Inherited via IReqReceiver
-		virtual void Logout(const std::shared_ptr<Client>& client) override;
+		Log::ILogger* m_logger;
 	};
 }
