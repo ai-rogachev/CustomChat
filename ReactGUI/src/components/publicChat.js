@@ -153,6 +153,9 @@ class PublicChat extends React.Component {
       allMessages : list,
       inputMessage : ""
     });
+
+    // Прокрутка до последнего элемента.
+    this.scrollToBottom();
   }
 
   //-------------------------------------------------------
@@ -333,7 +336,15 @@ class PublicChat extends React.Component {
     this.setState({
       allMessages: list,
     });
+
+    // Прокрутка до последнего элемента.
+    this.scrollToBottom();
   }
+
+  scrollToBottom() {
+    const chat = document.getElementById("chatList");
+    chat.scrollTop = chat.scrollHeight;
+  };
 
   //-------------------------------------------------------
   // Обработчик СЕТИ - обработка ответа сервера
