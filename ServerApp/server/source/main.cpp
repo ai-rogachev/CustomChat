@@ -7,13 +7,14 @@
 
 namespace
 {
+	void InitInterruptSignal();
+
 	// Логика работы сервера
 	PublicChat::PublicChat chat;
 	std::unique_ptr<Log::ILogger> logger;
 
 	// Номер TCP порта по которому будут подключаться клиенты
-	uint16_t port = 8765;
-	uint16_t threads = 1;
+	uint16_t port = 8095;
 	std::string ip;
 
 	// Остановить сервер
@@ -26,24 +27,58 @@ namespace
 
 	void OnSigInt(int)
 	{
-		shutDown = true;
+		std::cout << "Are you sure want to stop the server? (Y/N) : ";
+		std::string response;
+		while (std::getline(std::cin, response))
+		{
+			if (response == "Y" || response == "y") {
+				shutDown = true;
+				break;
+			}
+			else if (response == "N" || response == "n") {
+				InitInterruptSignal();
+				break;
+			}
+			else {
+				std::cout << "Type Y or N... : ";
+			}
+			std::cin.clear();
+		}
+	}
+
+	void InitInterruptSignal() {
+		// Для обработки прерывания по <Ctrl>+<C>
+		const auto interruptHandler = signal(SIGINT, OnSigInt);
 	}
 
 	bool CheckArguments(int argc, char* argv[])
 	{
-		if (argc < 4)
+		if (argc < 3)
 		{
 			std::cerr <<
-				"Usage: public-chat-server <ip-address> <port> <threads>\n" <<
+				"Usage: public-chat-server <ip-address> <port>\n" <<
 				"Example:\n" <<
-				"    websocket-server-async 127.0.0.1 8765 3\n";
+				"    websocket-server-async 127.0.0.1 8765\n";
 			return false;
 		}
 		ip = argv[1];
 		port = static_cast<uint16_t>(std::atoi(argv[2]));
-		threads = std::max<int>(1, std::atoi(argv[3]));
 
 		return true;
+	}
+
+	void PrintHeader()
+	{
+		std::cout << "|------ MyMessenger Server ------|" << std::endl;
+		std::cout << "|------        2021        ------|" << std::endl;
+		std::cout << "" << std::endl;
+		std::cout << "MyMessenger Server started at "
+			<< "http://" << ip << ":" << port << std::endl;
+		std::cout << "Press Ctrl + C for exit" << std::endl;
+
+		std::cout << "" << std::endl;
+
+		logger->LogEvent(Log::LET_INFO, "Server started.");
 	}
 
 	int InterruptableMain(int argc, char* argv[])
@@ -58,24 +93,21 @@ namespace
 		if (!server.Bing(ip, port))
 			return EXIT_FAILURE;
 
-		logger->LogEvent(Log::LET_INFO, "Server start...");
+		server.Listen(OnAcceptClient);
 
-		server.Listen(OnAcceptClient, threads);
-		std::cout << "Now listening for connections on port "
-			<< port << std::endl;
-
+		PrintHeader();
 		while (!shutDown) {
-			std::this_thread::sleep_for(std::chrono::milliseconds(100));
+			std::this_thread::yield();
 		}
-		std::cout << "Program exiting." << std::endl;
 
+		server.Stop();
+		logger->LogEvent(Log::LET_INFO, "Server stopted.");
 		return EXIT_SUCCESS;
 	}
 };
 
 int main(int argc, char* argv[])
 {
-	// Для обработки прерывания по <Ctrl>+<C>
 	const auto interruptHandler = signal(SIGINT, OnSigInt);
 	const auto returnValue = InterruptableMain(argc, argv);
 	(void)signal(SIGINT, interruptHandler);

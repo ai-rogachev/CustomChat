@@ -75,6 +75,8 @@ namespace PublicChat
 	void Client::Logout()
 	{
 		m_name.clear();
+		m_curRoom.clear();
+
 		m_bAuthorization = false;
 	}
 

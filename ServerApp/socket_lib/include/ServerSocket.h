@@ -57,7 +57,12 @@ namespace Sockets
 		/// <param name="port">Port number.</param>
 		/// <returns></returns>
 		bool Bing(const std::string& address, uint16_t port = 0);
-		bool Listen(OnAcceptClient onAcceptClient, uint16_t threadsCount);
+		bool Listen(OnAcceptClient onAcceptClient);
+
+		/// <summary>
+		/// Stop server.
+		/// </summary>
+		void Stop();
 
 	private:
 		struct Impl;

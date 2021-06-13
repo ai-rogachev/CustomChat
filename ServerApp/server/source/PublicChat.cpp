@@ -9,7 +9,7 @@ namespace PublicChat
 
 	void PublicChat::Login(const std::shared_ptr<Client>& client)
 	{
-		std::lock_guard<std::mutex> lock(m_mutex);
+		//std::lock_guard<std::mutex> lock(m_mutex);
 		m_authClients.emplace_back(client);
 		m_logger->LogEvent(Log::LET_TRACE, "Login client " + client->GetName());
 	}
@@ -78,6 +78,7 @@ namespace PublicChat
 		const std::shared_ptr<Client>& client,
 		const std::string& request)
 	{
+		std::lock_guard<std::mutex> lock(m_mutex);
 		m_cmdManager->ExecuteRequest(client, request);
 	}
 
@@ -104,6 +105,8 @@ namespace PublicChat
 	}
 	void PublicChat::Logout(const std::shared_ptr<Client>& client)
 	{
+		m_logger->LogEvent(Log::LET_TRACE, "User logout " + client->GetName());
+
 		// получить id текущей комнаты 
 		std::string roomId = client->GetRoom();
 
@@ -124,6 +127,7 @@ namespace PublicChat
 				return client.get() == item.get();
 			}
 		);
-		m_logger->LogEvent(Log::LET_TRACE, "User logout " + client->GetName());
+
+		client->Logout();
 	}
 }  

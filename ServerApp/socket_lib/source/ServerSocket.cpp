@@ -300,6 +300,7 @@ namespace Sockets
 	struct ServerSocket::Impl
 	{
 		std::shared_ptr<Listener> m_listener;
+		std::vector<std::thread> m_threads;
 		uint16_t m_port;
 		std::string m_ip;
 		// The io_context is required for all I/O
@@ -318,10 +319,12 @@ namespace Sockets
 		return true;
 	}
 
-	bool ServerSocket::Listen(OnAcceptClient onAcceptClient, uint16_t threadsCount)
+	bool ServerSocket::Listen(OnAcceptClient onAcceptClient)
 	{
 		auto const address = net::ip::make_address(m_impl->m_ip);
-		auto const threads = threadsCount;
+		auto threads = std::thread::hardware_concurrency();
+		if (threads == 0)
+			threads = 2;
 
 		m_impl->m_ioc = std::make_shared<net::io_context>(threads);
 		// Create and launch a listening port
@@ -333,16 +336,28 @@ namespace Sockets
 		m_impl->m_listener->Run();
 
 		// Run the I/O service on the requested number of threads
-		std::vector<std::thread> v;
-		v.reserve(threads - 1);
+		m_impl->m_threads.reserve(threads-1);
 		for (auto i = threads - 1; i > 0; --i)
-			v.emplace_back(
+			m_impl->m_threads.emplace_back(
 				[&] {
 					m_impl->m_ioc->run();
 				}
 		);
-		m_impl->m_ioc->run();
-
+		
 		return true;
+	}
+
+	void ServerSocket::Stop()
+	{
+		m_impl->m_ioc->stop();
+		while (!m_impl->m_ioc->stopped())
+		{
+			// ждем остановки сервера
+			std::this_thread::yield();
+		}
+		for (auto& thread : m_impl->m_threads) {
+			if (thread.joinable())
+				thread.join();
+		}
 	}
 }

@@ -11,7 +11,11 @@ namespace PublicChat
 	{
 		std::lock_guard<std::mutex> lock(m_mutex);
 		
-		auto exClient = std::find(m_clients.begin(), m_clients.end(), client);
+		auto exClient = std::find_if(m_clients.begin(), m_clients.end(), 
+			[&client](std::shared_ptr<Client>& clt) {
+				return client->GetName() == clt->GetName();
+			}
+		);
 		if (exClient != m_clients.end())
 			return;
 
@@ -62,6 +66,6 @@ namespace PublicChat
 	}
 	std::string Room::GetId()
 	{
-		return std::string();
+		return m_id;
 	}
 }

@@ -40,7 +40,7 @@ namespace PublicChat
 		// https://www.cryptopp.com/wiki/Advanced_Encryption_Standard
 
 		auto sessionKey = m_client->GetSessionKey();
-		if (sessionKey.empty())
+		if (sessionKey.empty() || !m_client->IsAuthorized())
 			return request;
 
 		std::string secKey;
