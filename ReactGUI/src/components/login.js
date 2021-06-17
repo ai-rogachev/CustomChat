@@ -26,6 +26,8 @@ class CmdLogin {
 }
 
 class Login extends React.Component {
+  nameInput;
+
   // конструктор - кэп
   constructor(props) {
     super(props);
@@ -88,7 +90,11 @@ class Login extends React.Component {
       username: event.target.value
     });
   };
-
+  
+  componentDidMount() {
+    this.nameInput.focus();
+  }
+  
   render() {
     // Переход в окно чата
     if (this.state.isAuthenticated) {
@@ -113,7 +119,7 @@ class Login extends React.Component {
               All history doesn't save after logout and your login username too. 
               Change it every time if you wont.
             </p>
-            <input onChange = {(event) => this.handleInputChange(event)} type="text" />
+            <input onChange = {(event) => this.handleInputChange(event)} type="text" ref={(input) => { this.nameInput = input; }} />
             <Button value="Login" onClick={() => this.handleLogin()} />
           </div>
           <div className="col-lg-12">
