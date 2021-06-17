@@ -18,7 +18,7 @@ namespace PublicChat
 	public:
 		PublicChat();
 
-		void Login(const std::shared_ptr<Client>& client);
+		bool Login(const std::shared_ptr<Client>& client) override;
 
 		void AcceptClient(ClientType&& client);
 		

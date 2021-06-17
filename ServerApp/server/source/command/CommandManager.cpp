@@ -82,7 +82,7 @@ namespace PublicChat
 		const std::string& request)
 	{
 		if (request.empty())
-			return std::make_unique<ResError>(client, "ERROR: empty request.");;
+			return std::make_unique<ResError>(client, "ERROR: empty request.");
 
 		std::string type;
 		rapidjson::Document doc;

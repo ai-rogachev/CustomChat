@@ -82,6 +82,10 @@ class Login extends React.Component {
         {isAuthenticated: true}
       );
     }
+    else if (cmd.type === "error")
+    {
+      alert("ОШИБКА: " + cmd.text);
+    }
   };
 
   // ввод логина

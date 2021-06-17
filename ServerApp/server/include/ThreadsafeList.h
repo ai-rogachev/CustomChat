@@ -59,6 +59,25 @@ public:
 	}
 
 	template<typename Predicate>
+	bool contain(Predicate pred)
+	{
+		node* current = &head;
+		std::unique_lock<std::mutex> lk(head.mutex);
+		while (node* const next = current->next.get())
+		{
+			std::unique_lock<std::mutex> next_lk(next->mutex);
+			lk.unlock();
+			if (pred(*next->data))
+			{
+				return true;
+			}
+			current = next;
+			lk = std::move(next_lk);
+		}
+		return false;
+	}
+
+	template<typename Predicate>
 	void remove_if(Predicate pred)
 	{
 		node* current = &head;

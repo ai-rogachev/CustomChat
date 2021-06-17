@@ -11,8 +11,8 @@ export default class ChatEngine {
 
     constructor() {
         // Установка соединения через websocket
-        //this.socket = new WebSocket("ws://127.0.0.1:8095");
-        this.socket = new WebSocket("ws://188.243.16.111:8095");
+        this.socket = new WebSocket("ws://127.0.0.1:8095");
+        //this.socket = new WebSocket("ws://188.243.16.111:8095");
 
         this.socket.onopen = function(e) {
             console.log("[open] Соединение 1 установлено");

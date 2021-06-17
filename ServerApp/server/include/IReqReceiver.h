@@ -12,7 +12,7 @@ namespace PublicChat
 	class IReqReceiver
 	{
 	public:
-		virtual void Login(const std::shared_ptr<Client>& client) = 0;
+		virtual bool Login(const std::shared_ptr<Client>& client) = 0;
 		virtual void Logout(const std::shared_ptr<Client>& client) = 0;
 
 		virtual Room* CreateRoom(const std::string& id) = 0;

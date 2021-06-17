@@ -70,7 +70,7 @@ input[disabled]{
   flex-direction: column;
   flex-wrap: wrap;
   text-align: center;
-  font-size: 40px;
+  font-size: 25px;
   color: azure;
 }
 

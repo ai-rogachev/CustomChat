@@ -2,6 +2,7 @@
 
 #include "ReqLogin.h"
 #include "ResAcceptLogin.h"
+#include "ResError.h"
 
 #include "cryptopp/osrng.h"
 #include "cryptopp/aes.h"
@@ -46,7 +47,15 @@ namespace PublicChat
 	void ReqLogin::Execute()
 	{
 		m_client->Login(m_login);
-		m_pReceiver->Login(m_client);
+		if (!m_pReceiver->Login(m_client))
+		{
+			m_client->Logout();
+			auto cmd = std::make_unique<ResError>(m_client, "ERROR: Entered login is busy.");
+			auto response = cmd->ToJSON();
+
+			m_client->Send(response, false);
+			return;
+		}
 
 		auto serverPublicKey = CalcSessionKey();
 

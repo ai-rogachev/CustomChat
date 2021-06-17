@@ -7,12 +7,17 @@ namespace PublicChat
 		m_cmdManager = std::make_unique<CommandManager>(this);
 	}
 
-	void PublicChat::Login(const std::shared_ptr<Client>& client)
+	bool PublicChat::Login(const std::shared_ptr<Client>& client)
 	{
-		std::unique_lock<std::mutex> lock(m_mutex);
+		auto pred = [client](const std::shared_ptr<Client>& other) {
+			return client->GetName().compare(other->GetName()) == 0;
+		};
+		if (m_authClients.contain(pred))
+			return false;
 
 		m_authClients.push_front(client);
 		m_logger->LogEvent(Log::LET_TRACE, "Login client " + client->GetName());
+		return true;
 	}
 
 	void PublicChat::AcceptClient(ClientType&& client)
@@ -36,6 +41,13 @@ namespace PublicChat
 			auto client = clientWeak.lock();
 			if (!client)
 				return;
+
+			auto pred = [client](const std::shared_ptr<Client>& other) {
+				return client->GetName().compare(other->GetName()) == 0;
+			};
+			if (!m_onlineClients.contain(pred))
+				return;
+
 			this->OnClosed(client);
 		};
 
