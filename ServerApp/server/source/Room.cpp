@@ -9,7 +9,7 @@ namespace PublicChat
 
 	void Room::Join(std::shared_ptr<Client> client)
 	{
-		std::lock_guard<std::mutex> lock(m_mutex);
+		std::unique_lock<std::mutex> lock(m_mutex);
 		
 		auto exClient = std::find_if(m_clients.begin(), m_clients.end(), 
 			[&client](std::shared_ptr<Client>& clt) {
@@ -25,7 +25,8 @@ namespace PublicChat
 
 	void Room::Leave(std::shared_ptr<Client> client)
 	{
-		std::lock_guard<std::mutex> lock(m_mutex);
+		std::unique_lock<std::mutex> lock(m_mutex);
+
 		if (m_clients.empty())
 			return;
 		
@@ -58,7 +59,8 @@ namespace PublicChat
 
 	void Room::Deliver(const std::string& response)
 	{
-		std::lock_guard<std::mutex> lock(m_mutex);
+		std::unique_lock<std::mutex> lock(m_mutex);
+
 		for (auto client : m_clients)
 		{
 			client->Send(response);

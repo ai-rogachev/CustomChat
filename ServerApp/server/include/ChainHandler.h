@@ -1,6 +1,7 @@
 #pragma once 
 
 #include <string>
+#include <mutex>
 #include <memory>
 
 namespace PublicChat
@@ -20,6 +21,9 @@ namespace PublicChat
 		// Inherited via IChainHandler
 		virtual IChainHandler* SetNext(IChainHandler* handler) override;
 		virtual std::string Handle(const std::string& request) override;
+		
+	protected:
+		std::mutex m_mutex;
 
 	private:
 		IChainHandler* m_nextHandler;

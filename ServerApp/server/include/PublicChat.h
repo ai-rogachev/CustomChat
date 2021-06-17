@@ -7,6 +7,7 @@
 #include "CommandManager.h"
 #include "IReqReceiver.h"
 #include "ILogger.h"
+#include "ThreadsafeList.h"
 
 namespace PublicChat
 {
@@ -47,10 +48,10 @@ namespace PublicChat
 		std::map<std::string, std::unique_ptr<Room>> m_rooms;
 		
 		// подключенные клиенты
-		std::list<client_type> m_onlineClients;
+		ThreadsafeList<client_type> m_onlineClients;
 		
 		// авторизованные пользователи
-		std::list<client_type> m_authClients;
+		ThreadsafeList<client_type> m_authClients;
 
 		std::unique_ptr<CommandManager> m_cmdManager;
 

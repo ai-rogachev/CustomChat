@@ -9,17 +9,16 @@ namespace PublicChat
 
 	void PublicChat::Login(const std::shared_ptr<Client>& client)
 	{
-		//std::lock_guard<std::mutex> lock(m_mutex);
-		m_authClients.emplace_back(client);
+		std::unique_lock<std::mutex> lock(m_mutex);
+
+		m_authClients.push_front(client);
 		m_logger->LogEvent(Log::LET_TRACE, "Login client " + client->GetName());
 	}
 
 	void PublicChat::AcceptClient(ClientType&& client)
 	{
-		std::lock_guard<std::mutex> lock(m_mutex);
-
 		auto newClient = std::make_shared<Client>(client);
-		m_onlineClients.emplace_back(newClient);
+		m_onlineClients.push_front(newClient);
 
 		std::weak_ptr<Client> clientWeak(newClient);
 
@@ -45,6 +44,8 @@ namespace PublicChat
 
 	Room* PublicChat::CreateRoom(const std::string& id)
 	{
+		std::unique_lock<std::mutex> lock(m_mutex);
+
 		auto room = std::make_unique<Room>(id);
 		m_rooms.emplace(id, std::move(room));
 
@@ -55,6 +56,8 @@ namespace PublicChat
 
 	void PublicChat::RemoveRoom(const std::string& id)
 	{
+		std::unique_lock<std::mutex> lock(m_mutex);
+
 		m_rooms.erase(id);
 		m_logger->LogEvent(Log::LET_TRACE, "Remove room " + id);
 	}
@@ -78,7 +81,6 @@ namespace PublicChat
 		const std::shared_ptr<Client>& client,
 		const std::string& request)
 	{
-		std::lock_guard<std::mutex> lock(m_mutex);
 		m_cmdManager->ExecuteRequest(client, request);
 	}
 

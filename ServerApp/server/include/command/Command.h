@@ -6,6 +6,7 @@
 */
 #pragma once
 
+#include <mutex>
 #include <string>
 
 namespace PublicChat
@@ -15,7 +16,9 @@ namespace PublicChat
 	public:
 		virtual ~Command();
 		virtual std::string ToJSON();
-		
 		virtual void Execute() = 0;
+
+	protected:
+		std::mutex m_mutex;
 	};
 }

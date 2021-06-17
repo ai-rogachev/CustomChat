@@ -58,7 +58,7 @@ namespace PublicChat
 	}
 
 	std::string ReqLogin::CalcSessionKey()
-	{		
+	{
 		OID CURVE = secp256k1();
 		AutoSeededRandomPool rng;
 
@@ -90,13 +90,14 @@ namespace PublicChat
 		if(!dhServer.Agree(shared, privKey, clientKeyBlock))
 			throw std::exception("Failed to reach shared secret (A)");
 
-		Integer ssServer;
-		ssServer.Decode(shared.BytePtr(), shared.SizeInBytes());
-		std::stringstream ss;
-		ss << std::hex << ssServer << std::endl;
+		std::string key;
+		StringSource ss(shared, shared.size(), true,
+			new HexEncoder(
+				new StringSink(key)
+			) // HexEncoder
+		); // StringSource
 		
-		// Сохранить у пользоваетля вычесленный сеансовый ключ
-		std::string key = ss.str();
+		// Сохранить у пользователя вычесленный сеансовый ключ
 		m_client->SetSessionKey(key);
 
 		return serverPublicKey;
