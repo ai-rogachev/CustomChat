@@ -1,0 +1,119 @@
+{
+  "id": "8b287b15-d17b-4da2-8e21-f5868f5b102d",
+  "version": "2.0",
+  "name": "MyMessenger",
+  "url": "http://localhost:3000",
+  "tests": [{
+    "id": "d33e8fa9-804c-4a03-b269-a36a380b2ce0",
+    "name": "Login-Logout",
+    "commands": [{
+      "id": "3ce19d1b-f99d-4112-8ec4-b6d502985301",
+      "comment": "",
+      "command": "open",
+      "target": "/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "aed68487-9c81-4eae-8d6a-a6b66aad61d1",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "929x1080",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b86c2c33-c3f5-4c94-aa5e-2a5733f429f6",
+      "comment": "",
+      "command": "type",
+      "target": "css=input",
+      "targets": [
+        ["css=input", "css:finder"],
+        ["xpath=//input[@type='text']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "123"
+    }, {
+      "id": "277dde94-e0d2-422c-ba97-502e2d918866",
+      "comment": "",
+      "command": "click",
+      "target": "css=.button",
+      "targets": [
+        ["css=.button", "css:finder"],
+        ["xpath=//div[@id='root']/div/div[2]/button", "xpath:idRelative"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'Login')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "cb9618ca-4e96-4375-a1e6-2713765dc7bb",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "css=.button",
+      "targets": [
+        ["css=.button", "css:finder"],
+        ["xpath=//div[@id='root']/div/div[2]/button", "xpath:idRelative"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'Login')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "d328b2d9-10da-4313-9413-5cc51e7b2bbf",
+      "comment": "",
+      "command": "click",
+      "target": "css=.common-chat-header > .button",
+      "targets": [
+        ["css=.common-chat-header > .button", "css:finder"],
+        ["xpath=//div[@id='main']/div[2]/div[2]/button", "xpath:idRelative"],
+        ["xpath=//div[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Logout')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "8e21dc91-b554-47de-9cba-1bdf600a6f58",
+      "comment": "",
+      "command": "type",
+      "target": "css=input",
+      "targets": [
+        ["css=input", "css:finder"],
+        ["xpath=//input[@type='text']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "123"
+    }, {
+      "id": "f9b61cf3-0d76-47d7-a67a-f24bd0926bbf",
+      "comment": "",
+      "command": "click",
+      "target": "css=.button",
+      "targets": [
+        ["css=.button", "css:finder"],
+        ["xpath=//div[@id='root']/div/div[2]/button", "xpath:idRelative"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'Login')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "ad440445-8f26-4c5f-a824-ae79c2afb269",
+      "comment": "",
+      "command": "click",
+      "target": "css=.common-chat-header > .button",
+      "targets": [
+        ["css=.common-chat-header > .button", "css:finder"],
+        ["xpath=//div[@id='main']/div[2]/div[2]/button", "xpath:idRelative"],
+        ["xpath=//div[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Logout')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "123c829e-ea27-41da-9943-459eab08d44f",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["d33e8fa9-804c-4a03-b269-a36a380b2ce0"]
+  }],
+  "urls": ["http://localhost:3000/"],
+  "plugins": []
+}
