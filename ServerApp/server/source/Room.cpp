@@ -35,6 +35,8 @@ namespace PublicChat
 				return client.get() == item.get(); 
 			}
 		);
+
+		client->SetRoom(std::string());
 	}
 
 	std::list<std::string> Room::GetParticipants()

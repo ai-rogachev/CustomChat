@@ -1,4 +1,5 @@
 #include "PublicChat.h"
+#include "ResOtherLeaveRoom.h"
 
 namespace PublicChat
 {
@@ -101,8 +102,31 @@ namespace PublicChat
 		std::string roomId = client->GetRoom();
 		auto room = GetRoom(roomId);
 
-		if (room != nullptr)
+		if (room != nullptr) 
+		{
 			room->Leave(client);
+
+			// удалить комнату если она пуста
+			if (room->IsEmpty())
+			{
+				RemoveRoom(roomId);
+			}
+			else
+			{
+				// оповестить других о новом 
+				// пользователе в комнате
+				auto cmd = std::make_unique<ResOtherLeaveRoom>(client->GetName());
+				auto response = cmd->ToJSON();
+
+				room->Deliver(response);
+			}
+		}
+
+		m_authClients.remove_if(
+			[&client](const client_type& item) {
+				return client.get() == item.get();
+			}
+		);
 
 		m_onlineClients.remove_if(
 			[&client](const client_type& item) {
@@ -110,11 +134,6 @@ namespace PublicChat
 			}
 		);
 		
-		m_authClients.remove_if(
-			[&client](const client_type& item) {
-				return client.get() == item.get();
-			}
-		);
 		m_logger->LogEvent(Log::LET_TRACE, "Client closed " + client->GetName());
 	}
 	void PublicChat::Logout(const std::shared_ptr<Client>& client)
